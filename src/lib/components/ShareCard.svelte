@@ -66,15 +66,17 @@ const subPrefix = $derived(
 // end with a full stop after the road name.
 const showsDistance = $derived(tier === "out" || tier === "close" || tier === "far");
 
+// Two decimals is about a kilometre. The card gets posted in public, and
+// "ask the road" is often tapped at home: four decimals named the house.
 const coords = $derived(userPoint ? `${formatLat(userPoint[1])} · ${formatLng(userPoint[0])}` : "");
 
 function formatLat(lat: number) {
 	const h = lat >= 0 ? "N" : "S";
-	return `${Math.abs(lat).toFixed(4)}° ${h}`;
+	return `${Math.abs(lat).toFixed(2)}° ${h}`;
 }
 function formatLng(lng: number) {
 	const h = lng >= 0 ? "E" : "W";
-	return `${Math.abs(lng).toFixed(4)}° ${h}`;
+	return `${Math.abs(lng).toFixed(2)}° ${h}`;
 }
 
 // Project the full road (every segment that shares its name) plus the user

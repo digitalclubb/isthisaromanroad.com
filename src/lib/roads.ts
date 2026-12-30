@@ -58,7 +58,7 @@ function bearing(from: Position, to: Position): number {
 const METRES_PER_DEGREE_LAT = 111_320;
 
 // Mirrors OUT_OF_REACH_M in format.ts: beyond this the UI says "out of reach"
-// regardless of the exact figure, so there's no point refining the distance.
+// regardless of the exact figure, so there's no point refining beyond it.
 const OUT_OF_REACH_M = 50_000;
 
 function nearestOnFeature(
@@ -216,16 +216,14 @@ export class RoadIndex {
 		}
 		if (!best) return null;
 
-		// Already past "out of reach" — the exact distance won't change the
-		// verdict, so skip the (potentially large) phase-2 ring expansion that
-		// refining a far-flung ocean/desert point would otherwise trigger.
-		if (best.distanceMeters > OUT_OF_REACH_M) return best;
-
 		// Phase 2: the nearest road might sit just outside the ring we stopped
 		// at. Expand to a radius guaranteed to cover anything within the current
-		// best distance, then re-rank.
+		// best distance, then re-rank. Capped at "out of reach": a road 53 km away
+		// in this cell doesn't rule out one 4 km away in the next, but past the
+		// cap the verdict is settled and an ocean point needn't load a continent.
 		const cosLat = Math.max(Math.cos(toRadians(lat)), 0.2);
-		const safePadDeg = best.distanceMeters / METRES_PER_DEGREE_LAT / cosLat + this.cellSize * 0.01;
+		const reach = Math.min(best.distanceMeters, OUT_OF_REACH_M);
+		const safePadDeg = reach / METRES_PER_DEGREE_LAT / cosLat + this.cellSize * 0.01;
 		const neededRadius = Math.ceil(safePadDeg / this.cellSize);
 		if (neededRadius > loadedRadius) {
 			await this.loadRing(cx, cy, loadedRadius + 1, neededRadius);

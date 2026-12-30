@@ -110,6 +110,20 @@ for (const [metres, miles, want] of distances) {
 	}
 }
 
+// Near a cell edge, with a far road in this cell and a near one in the next.
+for (const [lng, lat, km] of [
+	[31.785, 31.019, 3.9],
+	[25.008, 44.67, 9.6],
+	[-3.725, 51.031, 21],
+	[-4.035, 55.157, 19.5],
+]) {
+	const got = ((await idx.findNearest(lng, lat))?.distanceMeters ?? 0) / 1000;
+	if (Math.abs(got - km) > 0.1) {
+		console.error(`\n${lng},${lat}: nearest road ${got.toFixed(1)} km away, expected ${km}`);
+		process.exit(1);
+	}
+}
+
 // A dropped download must fail that lookup only, not every later one.
 let online = false;
 const flaky = await loadRoadIndex(

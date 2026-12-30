@@ -1,5 +1,5 @@
 <script lang="ts">
-import { tick, untrack } from "svelte";
+import { onMount, tick, untrack } from "svelte";
 import { jsonLd, SITE } from "#lib/breadcrumbs.js";
 import AboutRoads from "#lib/components/AboutRoads.svelte";
 import Answer from "#lib/components/Answer.svelte";
@@ -15,15 +15,12 @@ import { errorMessage, UserFacingError } from "#lib/errors.js";
 import { answerTierFor, roadNarrative, roadSubtitle } from "#lib/format.js";
 import { type GeocodeResult, geocode } from "#lib/geocode.js";
 import { roadKey } from "#lib/road-key.js";
+import { ROAD_LIST } from "#lib/road-list.js";
 import type { LookupResult, RoadFeature, RoadIndex } from "#lib/roads.js";
 import { rasterise, shareOrDownload } from "#lib/share.js";
 import type { findStoryFor } from "#lib/stories.js";
 import { goto, snapshot } from "$app/navigation";
 import { page } from "$app/state";
-import type { PageData } from "./$types.js";
-
-type Props = { data: PageData };
-let { data }: Props = $props();
 
 // The bare wordmark is a brand name nobody searches for. Keep it at the front
 // so the identity survives, then say what the page does in the words people
@@ -90,10 +87,11 @@ async function ensureIndex(): Promise<RoadIndex> {
 		import("maplibre-gl").catch(() => {});
 		pendingIndex = Promise.all([
 			import("#lib/roads.js").then((m) => m.loadRoadIndex()),
-			import("#lib/stories.js"),
+			// Optional: without it the answer falls back to the survey's record.
+			import("#lib/stories.js").catch(() => null),
 		])
 			.then(([built, stories]) => {
-				storyFor = stories.findStoryFor;
+				storyFor = stories?.findStoryFor ?? null;
 				idx = built;
 				return built;
 			})
@@ -104,6 +102,17 @@ async function ensureIndex(): Promise<RoadIndex> {
 	}
 	return pendingIndex;
 }
+
+// Fetch the lookup code once the page is quiet, not on the tap: the tap may
+// come in a dead spot, and some browsers remember a failed import.
+onMount(() => {
+	const warm = () => {
+		import("#lib/roads.js").catch(() => {});
+		import("#lib/stories.js").catch(() => {});
+	};
+	if ("requestIdleCallback" in window) requestIdleCallback(warm);
+	else setTimeout(warm, 1500);
+});
 
 function getGeolocation(): Promise<GeolocationPosition> {
 	return new Promise((resolve, reject) => {
@@ -438,7 +447,7 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 	</div>
 
 	{#if phase === "idle"}
-		<AboutRoads roads={data.roads} faq={FAQ} />
+		<AboutRoads roads={ROAD_LIST} faq={FAQ} />
 	{/if}
 </main>
 

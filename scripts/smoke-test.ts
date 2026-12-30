@@ -6,6 +6,7 @@
  */
 import { readdir, readFile } from "node:fs/promises";
 import { answerTierFor, bearingToCompass, formatDistance } from "../src/lib/format.ts";
+import { ROAD_LIST } from "../src/lib/road-list.ts";
 import { type CellFetch, loadRoadIndex } from "../src/lib/roads.ts";
 import { STORIES, segmentsForStory } from "../src/lib/stories.ts";
 
@@ -192,6 +193,11 @@ const wrong = STORIES.flatMap((story) => {
 });
 if (wrong.length > 0) {
 	console.error(`\nStory segment counts changed:\n  ${wrong.join("\n  ")}`);
+	process.exit(1);
+}
+const names = STORIES.map((s) => ({ key: s.key, name: s.name, british: !s.countries }));
+if (JSON.stringify(names) !== JSON.stringify(ROAD_LIST)) {
+	console.error("\nsrc/lib/road-list.ts no longer matches STORIES");
 	process.exit(1);
 }
 console.log(`All ${STORIES.length} stories match their expected segment counts.`);

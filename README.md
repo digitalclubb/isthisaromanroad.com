@@ -69,6 +69,7 @@ src/
   lib/
     roads.ts               # lazy cell-based RoadIndex + Turf nearest-point-on-line
     road-key.ts            # which road a segment belongs to (no Turf, safe for any page)
+    road-list.ts           # names for the homepage links, checked against stories.ts
     errors.ts              # errors written for the user + the fallback sentence
     geocode.ts             # Nominatim wrapper
     format.ts              # display helpers + narrative generator

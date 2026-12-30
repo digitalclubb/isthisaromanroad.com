@@ -39,7 +39,9 @@ export async function geocode(query: string, signal?: AbortSignal): Promise<Geoc
 			headers: { Accept: "application/json" },
 			signal: merged,
 		});
-		if (!res.ok) throw new Error(`Geocode failed: ${res.status}`);
+		if (!res.ok) {
+			throw new UserFacingError("The place search is busy. Wait a minute, or use your location.");
+		}
 		const data = (await res.json()) as Array<{
 			lat: string;
 			lon: string;
@@ -55,10 +57,11 @@ export async function geocode(query: string, signal?: AbortSignal): Promise<Geoc
 			label: d.display_name,
 			short: d.display_name.split(", ").slice(0, 2).join(", "),
 		}));
-	} catch {
+	} catch (e) {
 		if (controller.signal.aborted && !signal?.aborted) {
 			throw new UserFacingError("Search timed out. Check your connection and try again.");
 		}
+		if (e instanceof UserFacingError) throw e;
 		throw new UserFacingError(
 			"The place search couldn’t be reached. Check your signal and try again.",
 		);

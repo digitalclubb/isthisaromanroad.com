@@ -126,7 +126,7 @@ function cleanProps(p: Record<string, unknown> | null): SlimProps {
 
 /**
  * Normalises a feature's itinerary/name into a grouping key. MUST stay
- * identical to `roadKey` / `itineraryRoadName` in src/lib/roads.ts — replicated
+ * identical to `roadKey` / `itineraryRoadName` in src/lib/road-key.ts — replicated
  * here (rather than imported) so the build pipeline doesn't couple to the
  * browser module's evolving exports. Catalogue sources (the Antonine Itinerary,
  * Peutinger Table, Ravenna Cosmography…) are never road identities, so they're

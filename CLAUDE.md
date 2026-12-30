@@ -133,6 +133,7 @@ src/
     roads.ts                    # lazy cell-based RoadIndex + Turf nearest-point-on-line
     stories.ts                  # 32 hand-written stories (22 British, 10 empire) + matching helpers
     road-key.ts                 # which road a segment belongs to (no Turf)
+    road-list.ts                # names for the homepage links (smoke-tested against stories.ts)
     errors.ts                   # UserFacingError + fallback sentence
     geocode.ts                  # Nominatim wrapper (browser, with timeout)
     format.ts                   # display helpers + bearingToWords + answerTierFor

@@ -125,6 +125,23 @@ h3,
 	padding-bottom: 1px;
 }
 
+/* No double-tap zoom delay, and a tap flash in gold rather than grey. */
+a,
+button,
+summary {
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: color-mix(in srgb, var(--gold) 22%, transparent);
+}
+
+button {
+	font: inherit;
+	cursor: pointer;
+	color: inherit;
+	background: transparent;
+	border: none;
+	padding: 0;
+}
+
 a {
 	color: inherit;
 	text-decoration-color: var(--gold);
@@ -149,11 +166,6 @@ details:focus-visible {
 	border-radius: 6px;
 }
 
-/* Focused by script to announce an answer; not a control, so no ring. */
-[tabindex="-1"]:focus {
-	outline: none;
-}
-
 /* No lone last word under a short line, and no "to-day" in running text. */
 h1,
 h2,
@@ -165,13 +177,14 @@ p {
 	hyphenate-limit-chars: 9 4 4;
 }
 
-button {
-	font: inherit;
-	cursor: pointer;
-	color: inherit;
-	background: transparent;
-	border: none;
-	padding: 0;
+/* Keep clear of the notch when a phone is on its side (viewport-fit=cover). */
+body {
+	padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+/* Focused by script to announce an answer; not a control, so no ring. */
+[tabindex="-1"]:focus {
+	outline: none;
 }
 
 ::selection {

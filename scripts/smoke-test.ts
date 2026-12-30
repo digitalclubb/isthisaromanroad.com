@@ -5,7 +5,7 @@
  * Usage: node --experimental-strip-types scripts/smoke-test.ts
  */
 import { readdir, readFile } from "node:fs/promises";
-import { answerTierFor, bearingToCompass } from "../src/lib/format.ts";
+import { answerTierFor, bearingToCompass, formatDistance } from "../src/lib/format.ts";
 import { type CellFetch, loadRoadIndex } from "../src/lib/roads.ts";
 import { STORIES, segmentsForStory } from "../src/lib/stories.ts";
 
@@ -86,6 +86,26 @@ for (const [metres, certainty, accuracy, want] of tiers) {
 	const got = answerTierFor(metres, certainty, accuracy);
 	if (got !== want) {
 		console.error(`\n${metres} m, ${certainty}, ±${accuracy} m: ${got}, expected ${want}`);
+		process.exit(1);
+	}
+}
+
+const distances = [
+	[0.2, true, "1 yard"],
+	[40, true, "44 yards"],
+	[500, true, "547 yards"],
+	[1609, true, "1 mile"],
+	[2400, true, "1.5 miles"],
+	[16_000, true, "9.9 miles"],
+	[40_000, true, "25 miles"],
+	[4.26, false, "4.3 m"],
+	[999.6, false, "1 km"],
+	[9980, false, "10 km"],
+] as const;
+for (const [metres, miles, want] of distances) {
+	const got = formatDistance(metres, miles);
+	if (got !== want) {
+		console.error(`\nformatDistance(${metres}, ${miles}): "${got}", expected "${want}"`);
 		process.exit(1);
 	}
 }

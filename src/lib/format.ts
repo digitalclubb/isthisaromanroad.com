@@ -90,11 +90,33 @@ export function bearingToWords(deg: number): string {
 	return "due north";
 }
 
-export function formatDistance(m: number): string {
-	if (m < 10) return `${m.toFixed(1)} m`;
-	if (m < 1000) return `${Math.round(m)} m`;
-	if (m < 10_000) return `${(m / 1000).toFixed(1)} km`;
-	return `${Math.round(m / 1000)} km`;
+const YARDS_PER_METRE = 1.09361;
+const METRES_PER_MILE = 1609.344;
+
+/**
+ * Whether to answer in miles and yards. British and American road signs do,
+ * and the canonical user is reading them. Yards run to half a mile so that every
+ * "Nearly" is in yards. Goes by the browser's language, so
+ * only meaningful in the browser.
+ */
+export function usesMiles(): boolean {
+	return typeof window !== "undefined" && /^cy\b|-(gb|us)\b/i.test(navigator.language);
+}
+
+/** One decimal below ten, none above, and never a bare ".0". */
+function round(n: number): string {
+	return n < 9.95 ? String(Number(n.toFixed(1))) : String(Math.round(n));
+}
+
+export function formatDistance(m: number, miles = usesMiles()): string {
+	if (miles) {
+		const yards = Math.max(1, Math.round(m * YARDS_PER_METRE));
+		if (yards < 880) return `${yards} ${yards === 1 ? "yard" : "yards"}`;
+		const n = round(m / METRES_PER_MILE);
+		return `${n} ${n === "1" ? "mile" : "miles"}`;
+	}
+	if (m < 999.5) return `${m < 10 ? round(m) : Math.round(m)} m`;
+	return `${round(m / 1000)} km`;
 }
 
 /**

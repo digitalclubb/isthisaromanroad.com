@@ -108,6 +108,8 @@ The prerendered `/road/[slug]` pages run at build time and need every feature, s
 
 Distance is graded into tiers by `answerTierFor` in `src/lib/format.ts`. The bands respect the road's own certainty rating: ≤10 m is "walking", ≤80 m on a Certain segment (≤150 m on a Conjectured or Hypothetical one) is "standing on the line", ≤500 m is "nearly", ≤50 km is "probably not", beyond that is "out of reach". If the phone reports a location error wider than the "standing on the line" band and the road falls inside it, the answer is "perhaps", and "walking" needs a fix good to 25 m. The wider bands on uncertain segments reflect what the dataset actually claims to know: an Itiner-e line on a Hypothetical reconstruction can sit 50–200 m from the road's true position on the ground.
 
+Distances in an answer follow the browser's language: miles and yards for UK and US languages, metric otherwise. The static pages stay metric.
+
 ### Open Graph cards
 
 `pnpm icons:build` renders `static/og.png` for the site plus a card per road, country and county under `static/og/` — 74 files, ~5 MB. Every road page used to share the one generic card, so every share of every page looked identical in a feed. resvg has no text layout engine, so headline size steps down with string length rather than wrapping.

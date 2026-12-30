@@ -28,6 +28,7 @@ const { userPoint, roadSegments, matchedRoadKey, pointOnRoad, maxZoom }: Props =
 let container: HTMLDivElement;
 let map: MaplibreMap | null = null;
 let loaded = $state(false);
+let failed = $state(false);
 
 let roadColour: string = PALETTE.parchment.brand;
 let casingColour: string = PALETTE.parchment.surface;
@@ -36,7 +37,7 @@ let drawAnimFrame = 0;
 
 onMount(() => {
 	let disposed = false;
-	(async () => {
+	const draw = async () => {
 		const maplibregl = await import("maplibre-gl");
 		if (disposed) return;
 		maplibregl.setWorkerUrl(workerUrl);
@@ -54,6 +55,14 @@ onMount(() => {
 			zoom: 3,
 			attributionControl: { compact: true },
 			maxPitch: 0,
+			// One finger scrolls the page and two move the map. The map fills most
+			// of a phone's width, so it otherwise traps anyone reading past it.
+			cooperativeGestures: true,
+			locale: {
+				"CooperativeGesturesHandler.MobileHelpText": "Two fingers to move the map",
+				"CooperativeGesturesHandler.WindowsHelpText": "Ctrl and scroll to zoom the map",
+				"CooperativeGesturesHandler.MacHelpText": "⌘ and scroll to zoom the map",
+			},
 			...(maxZoom === undefined ? {} : { maxZoom }),
 		});
 		map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
@@ -143,7 +152,11 @@ onMount(() => {
 			});
 			loaded = true;
 		});
-	})();
+	};
+	// No signal for the library, or no WebGL. The answer above still stands.
+	draw().catch(() => {
+		if (!disposed) failed = true;
+	});
 
 	return () => {
 		disposed = true;
@@ -269,6 +282,12 @@ $effect(() => {
 				}
 			: emptyFc(),
 	);
+});
+
+// The camera moves only for a new answer. The rest of the road's line arrives
+// a moment after the map does, and mustn't pull it back from under a finger.
+$effect(() => {
+	if (!loaded || !map) return;
 
 	if (userPoint && pointOnRoad) {
 		const minX = Math.min(userPoint[0], pointOnRoad[0]);
@@ -322,10 +341,15 @@ function bboxOfSegments(
 }
 </script>
 
+{#if failed}
+	<p class="failed">The map couldn't be drawn just now.</p>
+{/if}
 <div
 	bind:this={container}
 	class="map"
-	aria-label="Map showing your location and the nearest Roman road"
+	class:hidden={failed}
+	role="group"
+	aria-label={pointOnRoad ? "Map of the nearest Roman road" : "Map of the surveyed Roman line"}
 ></div>
 
 <style>
@@ -334,6 +358,27 @@ function bboxOfSegments(
 		height: 100%;
 		min-height: 280px;
 		background: var(--bg);
+	}
+	.hidden {
+		display: none;
+	}
+	.failed {
+		height: 100%;
+		margin: 0;
+		display: grid;
+		place-items: center;
+		font-family: var(--font-display);
+		font-style: italic;
+		font-size: 1.1rem;
+		color: var(--ink-soft);
+	}
+	.map :global(.maplibregl-cooperative-gesture-screen) {
+		background: color-mix(in srgb, var(--bg) 72%, transparent);
+		color: var(--ink);
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 500;
+		font-size: 1.35rem;
 	}
 	.map :global(.maplibregl-ctrl-attrib) {
 		font-size: 10px;
@@ -364,6 +409,24 @@ function bboxOfSegments(
 	}
 	.map :global(.maplibregl-ctrl-group button) {
 		color: var(--ink);
+		width: 44px;
+		height: 44px;
+	}
+	.map :global(.maplibregl-ctrl-group button + button) {
+		border-top-color: var(--surface-deep);
+	}
+	.map :global(.maplibregl-ctrl-group button:focus-visible) {
+		outline: 3px solid var(--gold);
+		outline-offset: -3px;
+		border-radius: 22px;
+		box-shadow: none;
+	}
+	/* MapLibre's icons are near-black images, so walnut needs them inverted. */
+	@media (prefers-color-scheme: dark) {
+		.map :global(.maplibregl-ctrl-icon),
+		.map :global(.maplibregl-ctrl-attrib-button) {
+			filter: invert(1) sepia(0.3);
+		}
 	}
 	.map :global(.maplibregl-ctrl-group button:hover) {
 		background: var(--surface-deep);

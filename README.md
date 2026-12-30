@@ -64,10 +64,12 @@ src/
     sitemap.xml/+server.ts # generated sitemap
   lib/
     roads.ts               # lazy cell-based RoadIndex + Turf nearest-point-on-line
+    road-key.ts            # which road a segment belongs to (no Turf, safe for any page)
+    errors.ts              # errors written for the user + the fallback sentence
     geocode.ts             # Nominatim wrapper
     format.ts              # display helpers + narrative generator
     geometry.ts            # build-time length / date / certainty maths over features
-    stories.ts             # 32 road stories, 22 British + 10 empire (also client-side: keep it small)
+    stories.ts             # 32 road stories, 22 British + 10 empire (client-side, loaded on the first question)
     road-detail.ts         # long-form road-page copy (server-only, never bundled)
     breadcrumbs.ts         # Crumb type + BreadcrumbList JSON-LD from one source
     region-notes.ts        # authored notes per country (server-only)

@@ -13,9 +13,14 @@ import Wordmark from "#lib/components/Wordmark.svelte";
 import { errorMessage, UserFacingError } from "#lib/errors.js";
 import { answerTierFor, roadNarrative, roadSubtitle } from "#lib/format.js";
 import { geocode } from "#lib/geocode.js";
-import { type LookupResult, type RoadFeature, type RoadIndex, roadKey } from "#lib/roads.js";
+import { roadKey } from "#lib/road-key.js";
+import type { LookupResult, RoadFeature, RoadIndex } from "#lib/roads.js";
 import { rasterise, shareOrDownload } from "#lib/share.js";
-import { findStoryFor, STORIES } from "#lib/stories.js";
+import type { findStoryFor } from "#lib/stories.js";
+import type { PageData } from "./$types.js";
+
+type Props = { data: PageData };
+let { data }: Props = $props();
 
 // The bare wordmark is a brand name nobody searches for. Keep it at the front
 // so the identity survives, then say what the page does in the words people
@@ -27,8 +32,6 @@ const TITLE = "Is This a Roman Road? Roman Roads Map and Finder";
 const NAME = "Is this a Roman road?";
 const DESCRIPTION =
 	"Tap once and find out whether you are standing on a Roman road, from Britain to Syria. Live map of the empire's network, with histories of its great roads.";
-
-const ROAD_LINKS = STORIES.map((s) => ({ key: s.key, name: s.name, british: !s.countries }));
 
 /**
  * Answers to the questions people actually search. Rendered visibly by
@@ -63,6 +66,7 @@ let error = $state<string | null>(null);
 
 let idx = $state<RoadIndex | null>(null);
 let pendingIndex: Promise<RoadIndex> | null = null;
+let storyFor = $state<typeof findStoryFor | null>(null);
 
 // Each user action increments this. In-flight promises bail if their token
 // doesn't match the current one — fixes the race where a slow geolocation
@@ -72,9 +76,15 @@ let requestId = 0;
 async function ensureIndex(): Promise<RoadIndex> {
 	if (idx) return idx;
 	if (!pendingIndex) {
-		pendingIndex = import("#lib/roads.js")
-			.then((m) => m.loadRoadIndex())
-			.then((built) => {
+		// Every answer draws a map, so start on its 300 KB while the phone is
+		// still finding itself. Map.svelte handles a failure.
+		import("maplibre-gl").catch(() => {});
+		pendingIndex = Promise.all([
+			import("#lib/roads.js").then((m) => m.loadRoadIndex()),
+			import("#lib/stories.js"),
+		])
+			.then(([built, stories]) => {
+				storyFor = stories.findStoryFor;
 				idx = built;
 				return built;
 			})
@@ -186,7 +196,7 @@ const tier = $derived(
 	result ? answerTierFor(result.distanceMeters, result.road.properties.certainty) : null,
 );
 const minimised = $derived(phase !== "idle");
-const story = $derived(result ? findStoryFor(result.road) : null);
+const story = $derived(result && storyFor ? storyFor(result.road) : null);
 
 // Whole road: every Itiner-e segment that shares the matched road's
 // canonical key. Used for the map overlay and the share-card sketch so
@@ -332,7 +342,7 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 	</div>
 
 	{#if phase === "idle"}
-		<AboutRoads roads={ROAD_LINKS} faq={FAQ} />
+		<AboutRoads roads={data.roads} faq={FAQ} />
 	{/if}
 </main>
 

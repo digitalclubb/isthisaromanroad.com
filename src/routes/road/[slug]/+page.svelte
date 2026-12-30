@@ -6,7 +6,7 @@ import RuleGold from "#lib/components/RuleGold.svelte";
 import SiteFooter from "#lib/components/SiteFooter.svelte";
 import SiteMasthead from "#lib/components/SiteMasthead.svelte";
 import { formatYear } from "#lib/geometry.js";
-import { roadKey } from "#lib/roads.js";
+import { roadKey } from "#lib/road-key.js";
 import type { PageData } from "./$types.js";
 
 type Props = { data: PageData };

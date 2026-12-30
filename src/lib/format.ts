@@ -1,4 +1,5 @@
-import { itineraryRoadName, type RoadFeature } from "./roads.js";
+import { itineraryRoadName } from "./road-key.js";
+import type { RoadFeature } from "./roads.js";
 
 const UNNAMED = "an unnamed Roman road";
 const MAX_DESCRIPTION_CHARS = 280;

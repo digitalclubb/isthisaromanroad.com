@@ -7,7 +7,7 @@
  * inscriptions (Procopius, the Stadiasmus Patarensis, Eusebius), and genuine
  * road names (Via Appia, Watling Street, Limesweg).
  *
- * `roadKey` in roads.ts filters only the first group, which is right for
+ * `roadKey` in road-key.ts filters only the first group, which is right for
  * grouping segments — a token that isn't a catalogue still identifies the same
  * road consistently. But a *displayed* list of "the named roads of Italy" must
  * not include "Procopius De Aedificiis" or "Stadiasmus Patarensis 58", so this

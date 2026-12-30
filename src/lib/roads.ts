@@ -138,11 +138,11 @@ export class RoadIndex {
 	private readonly fetchFn: CellFetch;
 	private readonly baseUrl: string;
 
-	// Loaded features accumulate across queries for the session: a long roaming
-	// session keeps growing this set (and scanNearest's linear scan with it).
-	// Fine for the expected use — a few taps near one place — and cleared on
-	// reload; revisit with a cap only if long sessions ever prove a problem.
+	// Loaded features accumulate across queries for the session, and are cleared
+	// on reload. Lookups scan only the cells around the query point (see
+	// scanNearest), so what an earlier query loaded can't affect a later answer.
 	private readonly featuresById = new Map<string | number, RoadFeature>();
+	private readonly featuresByCell = new Map<string, RoadFeature[]>();
 	private readonly cellPromises = new Map<string, Promise<void>>();
 	private roadCellsPromise: Promise<Record<string, string[]>> | null = null;
 	private roadCells: Record<string, string[]> | null = null;
@@ -171,12 +171,17 @@ export class RoadIndex {
 			const res = await this.fetchFn(`${this.baseUrl}/cells/${key}.json`);
 			if (!res.ok) throw new Error(`Failed to load cell ${key}: ${res.status}`);
 			const fc = (await res.json()) as { features: RoadFeature[] };
+			this.featuresByCell.set(key, fc.features);
 			for (const f of fc.features) {
 				const id = f.id ?? `${key}:${this.featuresById.size}`;
 				if (!this.featuresById.has(id)) this.featuresById.set(id, f);
 			}
 		})();
 		this.cellPromises.set(key, p);
+		// Forget a failed download so the next lookup tries again. Keeping the
+		// rejected promise made one dropped request (a tunnel, a dead spot) break
+		// every later lookup nearby until the page was reloaded.
+		p.catch(() => this.cellPromises.delete(key));
 		return p;
 	}
 
@@ -198,19 +203,36 @@ export class RoadIndex {
 		await Promise.all(jobs);
 	}
 
-	private scanNearest(lng: number, lat: number): LookupResult | null {
+	/**
+	 * Nearest road among the cells within `radius` of the query's own cell.
+	 * Scanning everything in memory instead would let a road left over from an
+	 * earlier, distant query end the ring search before the real nearest loads.
+	 */
+	private scanNearest(lng: number, lat: number, radius: number): LookupResult | null {
 		const point: Position = [lng, lat];
+		const cx = this.indexOf(lng);
+		const cy = this.indexOf(lat);
+		const seen = new Set<string | number>();
 		let best: LookupResult | null = null;
-		for (const feature of this.featuresById.values()) {
-			const near = nearestOnFeature(feature, point);
-			if (!near) continue;
-			if (best === null || near.distanceMeters < best.distanceMeters) {
-				best = {
-					road: feature,
-					distanceMeters: near.distanceMeters,
-					pointOnRoad: near.pointOnRoad,
-					bearingFromUser: bearing(point, near.pointOnRoad),
-				};
+		for (let ix = cx - radius; ix <= cx + radius; ix++) {
+			for (let iy = cy - radius; iy <= cy + radius; iy++) {
+				for (const feature of this.featuresByCell.get(`${ix}_${iy}`) ?? []) {
+					// A road crossing a cell boundary is in both files.
+					if (feature.id !== undefined) {
+						if (seen.has(feature.id)) continue;
+						seen.add(feature.id);
+					}
+					const near = nearestOnFeature(feature, point);
+					if (!near) continue;
+					if (best === null || near.distanceMeters < best.distanceMeters) {
+						best = {
+							road: feature,
+							distanceMeters: near.distanceMeters,
+							pointOnRoad: near.pointOnRoad,
+							bearingFromUser: bearing(point, near.pointOnRoad),
+						};
+					}
+				}
 			}
 		}
 		return best;
@@ -229,7 +251,7 @@ export class RoadIndex {
 		for (const r of radii) {
 			await this.loadRing(cx, cy, loadedRadius + 1, r);
 			loadedRadius = r;
-			best = this.scanNearest(lng, lat);
+			best = this.scanNearest(lng, lat, r);
 			if (best) break;
 		}
 		if (!best) return null;
@@ -247,7 +269,7 @@ export class RoadIndex {
 		const neededRadius = Math.ceil(safePadDeg / this.cellSize);
 		if (neededRadius > loadedRadius) {
 			await this.loadRing(cx, cy, loadedRadius + 1, neededRadius);
-			best = this.scanNearest(lng, lat) ?? best;
+			best = this.scanNearest(lng, lat, neededRadius) ?? best;
 		}
 		return best;
 	}
@@ -261,6 +283,10 @@ export class RoadIndex {
 				this.roadCells = (await res.json()) as Record<string, string[]>;
 				return this.roadCells;
 			})();
+			// As with cells: a failed download must not be remembered.
+			this.roadCellsPromise.catch(() => {
+				this.roadCellsPromise = null;
+			});
 		}
 		return this.roadCellsPromise;
 	}

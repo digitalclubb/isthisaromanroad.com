@@ -10,6 +10,7 @@ import RoadStory from "#lib/components/RoadStory.svelte";
 import ShareCard from "#lib/components/ShareCard.svelte";
 import SiteFooter from "#lib/components/SiteFooter.svelte";
 import Wordmark from "#lib/components/Wordmark.svelte";
+import { errorMessage, UserFacingError } from "#lib/errors.js";
 import { answerTierFor, roadNarrative, roadSubtitle } from "#lib/format.js";
 import { geocode } from "#lib/geocode.js";
 import { type LookupResult, type RoadFeature, type RoadIndex, roadKey } from "#lib/roads.js";
@@ -88,7 +89,7 @@ async function ensureIndex(): Promise<RoadIndex> {
 function getGeolocation(): Promise<GeolocationPosition> {
 	return new Promise((resolve, reject) => {
 		if (typeof navigator === "undefined" || !navigator.geolocation) {
-			reject(new Error("Your browser doesn't support geolocation."));
+			reject(new UserFacingError("Your browser doesn't support geolocation."));
 			return;
 		}
 		navigator.geolocation.getCurrentPosition(
@@ -100,7 +101,7 @@ function getGeolocation(): Promise<GeolocationPosition> {
 						: err.code === err.POSITION_UNAVAILABLE
 							? "Your location couldn't be determined."
 							: "Locating timed out. Try again or search a place.";
-				reject(new Error(msg));
+				reject(new UserFacingError(msg));
 			},
 			{ enableHighAccuracy: true, maximumAge: 30_000, timeout: 15_000 },
 		);
@@ -121,7 +122,7 @@ async function askHere() {
 		phase = "answered";
 	} catch (e) {
 		if (id !== requestId) return;
-		error = e instanceof Error ? e.message : "Something went wrong.";
+		error = errorMessage(e);
 		result = null;
 		phase = "error";
 	}
@@ -147,7 +148,8 @@ async function askForPlace(query: string) {
 		phase = "answered";
 	} catch (e) {
 		if (id !== requestId) return;
-		error = e instanceof Error ? e.message : "Search failed.";
+		error = errorMessage(e);
+		result = null;
 		phase = "error";
 	}
 }

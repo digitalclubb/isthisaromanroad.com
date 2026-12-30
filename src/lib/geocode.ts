@@ -9,6 +9,8 @@
  * the header (User-Agent can't be set from the browser).
  */
 
+import { UserFacingError } from "./errors.js";
+
 const DEFAULT_TIMEOUT_MS = 10_000;
 const ENDPOINT = "https://nominatim.openstreetmap.org/search";
 
@@ -45,11 +47,13 @@ export async function geocode(query: string, signal?: AbortSignal): Promise<Geoc
 			lng: Number.parseFloat(d.lon),
 			label: d.display_name,
 		}));
-	} catch (e) {
+	} catch {
 		if (controller.signal.aborted && !signal?.aborted) {
-			throw new Error("Search timed out. Check your connection and try again.");
+			throw new UserFacingError("Search timed out. Check your connection and try again.");
 		}
-		throw e;
+		throw new UserFacingError(
+			"The place search couldn't be reached. Check your signal and try again.",
+		);
 	} finally {
 		clearTimeout(timer);
 	}

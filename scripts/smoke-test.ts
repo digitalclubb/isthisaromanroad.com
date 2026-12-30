@@ -59,6 +59,34 @@ for (const { name, lng, lat } of cases) {
 
 console.log(`\nFeatures pulled into memory: ${idx.loadedFeatureCount}`);
 
+// An answer must not depend on what was looked up before it: the warm index
+// above has roads from nine places in memory, a fresh one has none.
+for (const { name, lng, lat } of cases) {
+	const warm = await idx.findNearest(lng, lat);
+	const cold = await (await loadRoadIndex(fsFetch, "static/roads")).findNearest(lng, lat);
+	if (warm?.road.id !== cold?.road.id || warm?.distanceMeters !== cold?.distanceMeters) {
+		console.error(`\n${name}: the answer changed after earlier lookups`);
+		process.exit(1);
+	}
+}
+
+// A dropped download must fail that lookup only, not every later one.
+let online = false;
+const flaky = await loadRoadIndex(
+	(url) => (online || url.endsWith("manifest.json") ? fsFetch(url) : Promise.reject(new Error())),
+	"static/roads",
+);
+const failed = await flaky.findNearest(-1.9684, 51.7194).then(
+	() => false,
+	() => true,
+);
+online = true;
+if (!failed || !(await flaky.findNearest(-1.9684, 51.7194))) {
+	console.error("\nA failed cell download was not retried");
+	process.exit(1);
+}
+console.log("Lookups are independent of each other and retry failed downloads.");
+
 // Every story must keep the segments it was written against. A data rebuild or
 // a matcher change that quietly drops some (as a "?" separator once did to the
 // Via Claudia Augusta's Augsburg end) fails here instead of shortening a road.

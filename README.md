@@ -14,7 +14,7 @@ Alongside the app there is a set of static, crawlable pages: `/roads` lists ever
 - **MapLibre GL JS** with a bespoke vector style on OpenFreeMap tiles (no API key, no billing surprises)
 - **Nominatim** for postcode / place geocoding
 - **Location-partitioned static data** (a 1°×1° cell grid is the spatial index) + **Turf.js** for nearest-point queries
-- **@vite-pwa/sveltekit** (Workbox) for offline PWA: pages and assets precached, road cells and map tiles cached as you use them. The worker is registered in `+layout.svelte` and updates once open tabs close
+- **@vite-pwa/sveltekit** (Workbox) for offline PWA: pages and assets precached, road cells and map tiles cached as you use them. The worker is registered in `+layout.svelte` and updates while the app is out of sight
 - **Cormorant Garamond** (display) + **Inter** (body), self-hosted via Fontsource
 - **Cloudflare Workers static assets** for hosting (`@sveltejs/adapter-static` → `build/`, configured in `wrangler.jsonc`; cache headers in `static/_headers`). Cloudflare Web Analytics via the beacon in `src/app.html` (edge auto-injection skips Worker responses)
 - **Itiner-e** dataset (CC BY 4.0) for road geometry — see `scripts/build-roads.ts`
@@ -22,6 +22,8 @@ Alongside the app there is a set of static, crawlable pages: `/roads` lists ever
 A search shows the place it matched, with any others of the same name under "A different place?", since there are a good many Newports.
 
 The share card is made for posting in public, so it carries only a position rounded to about a kilometre, a whole-number distance and, for a search, the town.
+
+Without signal, a page already stored on the phone opens from there, and any other says it couldn't be reached (`src/routes/+error.svelte`).
 
 An answer has its own history entry, so the back gesture returns to the question, and it is restored after visiting a road page or reloading (kept in `sessionStorage`; an answer for "here" expires after half an hour).
 

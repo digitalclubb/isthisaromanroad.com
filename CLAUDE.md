@@ -125,6 +125,7 @@ src/
   routes/
     +layout.{ts,svelte}         # prerender=true, global wrapper
     +page.svelte                # state machine + composition
+    +error.svelte               # opens the stored copy without signal, else says so
     sitemap.xml/+server.ts      # generated sitemap (homepage + every road page)
     road/[slug]/                # one prerendered page per famous road
       +page.server.ts           # server load reassembles features from cells, filters segments

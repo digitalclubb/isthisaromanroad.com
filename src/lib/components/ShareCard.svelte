@@ -42,10 +42,12 @@ const word = $derived(
 			? "Yes."
 			: tier === "close"
 				? "Nearly."
-				: "Probably not.",
+				: tier === "unsure"
+					? "Perhaps."
+					: "Probably not.",
 );
 const subPrefix = $derived(
-	tier === "out"
+	tier === "out" || tier === "unsure"
 		? "The nearest known line is"
 		: tier === "walking"
 			? "And you're walking the line of"
@@ -56,7 +58,7 @@ const subPrefix = $derived(
 					: "The nearest is",
 );
 // Closing punctuation: tiers that show distance get a comma so the sub-line
-// can continue with "..., 320m east of here."; tiers that don't (walking/on)
+// can continue with "..., 320m east of here."; the others
 // end with a full stop after the road name.
 const showsDistance = $derived(tier === "out" || tier === "close" || tier === "far");
 

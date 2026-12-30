@@ -143,7 +143,7 @@ src/
       Wordmark.svelte           # H1 in full or minimised modes
       Question.svelte           # cold-load hero
       Listening.svelte          # breathing italic
-      Answer.svelte             # three-variant display block
+      Answer.svelte             # the verdict, one variant per tier
       AskAgain.svelte           # Share + Ask-again bottom bar
       ShareCard.svelte          # off-screen 1080×630 render target
       RuleGold.svelte           # the 48px gold gradient bar

@@ -6,8 +6,10 @@ import RuleGold from "./RuleGold.svelte";
 type Props = {
 	result: LookupResult;
 	tier: AnswerTier;
+	/** Radius of the location fix in metres. */
+	accuracy?: number;
 };
-let { result, tier }: Props = $props();
+let { result, tier, accuracy = 0 }: Props = $props();
 
 const name = $derived(roadDisplayName(result.road));
 const dist = $derived(formatDistance(result.distanceMeters));
@@ -27,6 +29,14 @@ const dir = $derived(bearingToWords(result.bearingFromUser));
 				an unnamed Roman road,
 			{/if}
 			{dist} {dir}.
+		</p>
+	{:else if tier === "unsure"}
+		<h2 class="word">Perhaps.</h2>
+		<RuleGold animated />
+		<p class="sub">
+			Your location is only known to within {formatDistance(accuracy)}.
+			The nearest line is
+			{#if name}<em class="roman">{name}</em>.{:else}an unnamed Roman road.{/if}
 		</p>
 	{:else if tier === "walking"}
 		<h2 class="word">Yes.</h2>

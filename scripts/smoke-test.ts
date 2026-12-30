@@ -70,6 +70,26 @@ for (const { name, lng, lat } of cases) {
 	}
 }
 
+// A vague location fix can't support a yes, and a good one must not lose it.
+const tiers = [
+	[5, "Certain", 8, "walking"],
+	[5, "Certain", 60, "on"],
+	[5, "Certain", 3000, "unsure"],
+	[2000, "Certain", 3000, "unsure"],
+	[2000, "Certain", 100, "far"],
+	[120, "Conjectured", 20, "on"],
+	[300, "Certain", 0, "close"],
+	[60_000, "Certain", 10, "out"],
+	[60_000, "Certain", 100_000, "unsure"],
+] as const;
+for (const [metres, certainty, accuracy, want] of tiers) {
+	const got = answerTierFor(metres, certainty, accuracy);
+	if (got !== want) {
+		console.error(`\n${metres} m, ${certainty}, ±${accuracy} m: ${got}, expected ${want}`);
+		process.exit(1);
+	}
+}
+
 // A dropped download must fail that lookup only, not every later one.
 let online = false;
 const flaky = await loadRoadIndex(

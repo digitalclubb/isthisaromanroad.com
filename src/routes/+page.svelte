@@ -62,6 +62,8 @@ type Phase = "idle" | "listening" | "answered" | "error";
 let phase = $state<Phase>("idle");
 let result = $state<LookupResult | null>(null);
 let userPoint = $state<[number, number] | null>(null);
+// Radius of the location fix in metres; 0 for a searched place.
+let accuracy = $state(0);
 let error = $state<string | null>(null);
 
 let idx = $state<RoadIndex | null>(null);
@@ -126,6 +128,7 @@ async function askHere() {
 		const [i, pos] = await Promise.all([ensureIndex(), getGeolocation()]);
 		if (id !== requestId) return;
 		userPoint = [pos.coords.longitude, pos.coords.latitude];
+		accuracy = pos.coords.accuracy;
 		const r = await i.findNearest(pos.coords.longitude, pos.coords.latitude);
 		if (id !== requestId) return;
 		result = r;
@@ -152,6 +155,7 @@ async function askForPlace(query: string) {
 			return;
 		}
 		userPoint = [hits[0].lng, hits[0].lat];
+		accuracy = 0;
 		const r = await i.findNearest(hits[0].lng, hits[0].lat);
 		if (id !== requestId) return;
 		result = r;
@@ -190,10 +194,10 @@ async function share() {
 	}
 }
 
-// Five-tier classifier honours both physical proximity and the road's own
-// reconstructive certainty. See `answerTierFor` in src/lib/format.ts.
+// Honours physical proximity, the road's own reconstructive certainty and how
+// well the phone knows where it is. See `answerTierFor` in src/lib/format.ts.
 const tier = $derived(
-	result ? answerTierFor(result.distanceMeters, result.road.properties.certainty) : null,
+	result ? answerTierFor(result.distanceMeters, result.road.properties.certainty, accuracy) : null,
 );
 const minimised = $derived(phase !== "idle");
 const story = $derived(result && storyFor ? storyFor(result.road) : null);
@@ -278,7 +282,7 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 			{:else if phase === "listening"}
 				<Listening />
 			{:else if phase === "answered" && result}
-				{#if tier}<Answer {result} {tier} />{/if}
+				{#if tier}<Answer {result} {tier} {accuracy} />{/if}
 
 				<div class="map-frame">
 					<RoadMap

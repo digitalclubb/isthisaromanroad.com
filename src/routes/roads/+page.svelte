@@ -117,7 +117,7 @@ const crumbs: Crumb[] = [{ name: "Is this a Roman road?", href: "/" }, { name: "
 					<li><a href="/roads/britain/{c.slug}">{c.name}</a></li>
 				{/each}
 			</ul>
-			<p class="all"><a href="/roads/britain">Every county, with figures →</a></p>
+			<p class="all"><a href="/roads/britain">Every county, with figures <span class="arrow">→</span></a></p>
 		</section>
 
 		<section class="empire" aria-labelledby="great-title">

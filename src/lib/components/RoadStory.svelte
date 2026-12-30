@@ -11,7 +11,7 @@ let { story }: Props = $props();
 	<!-- Static authored content; no user input flows here. -->
 	<!-- biome-ignore lint/security/noDangerouslySetInnerHtml: trusted, authored -->
 	<div class="body">{@html story.body}</div>
-	<a class="more" href="/road/{story.key}">More on {story.name} →</a>
+	<a class="more" href="/road/{story.key}">More on {story.name} <span class="arrow">→</span></a>
 </section>
 
 <style>

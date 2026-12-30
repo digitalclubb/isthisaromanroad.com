@@ -143,7 +143,7 @@ const certaintySummary = $derived(
 					<li><a href="/roads/{o.slug}">{o.name}</a></li>
 				{/each}
 			</ul>
-			<p class="all"><a href="/roads">Every country in the survey →</a></p>
+			<p class="all"><a href="/roads">Every country in the survey <span class="arrow">→</span></a></p>
 		</nav>
 	</article>
 

@@ -187,6 +187,11 @@ body {
 	outline: none;
 }
 
+/* Inter keeps arrows in a separate 104 KB file, the display face in 7 KB. */
+.arrow {
+	font-family: var(--font-display);
+}
+
 ::selection {
 	background: var(--gold-soft);
 	color: var(--ink);

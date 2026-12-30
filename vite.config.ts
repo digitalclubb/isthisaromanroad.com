@@ -83,6 +83,7 @@ export default defineConfig({
 						"prerendered/pages/roads/britain/*.html",
 						"**/cormorant-garamond-cyrillic-*.woff2",
 						"**/cormorant-garamond-vietnamese-*.woff2",
+						"**/inter-extra-*.woff2",
 						"**/inter-cyrillic*.woff2",
 						"**/inter-greek*.woff2",
 						"**/inter-vietnamese*.woff2",

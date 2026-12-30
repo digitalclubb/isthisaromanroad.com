@@ -224,7 +224,7 @@ const crumbs: Crumb[] = $derived([
 				{/each}
 			</ul>
 			<p class="all">
-				<a href="/roads">{story.countries ? "Every road and country →" : "All Roman roads of Britain →"}</a>
+				<a href="/roads">{story.countries ? "Every road and country" : "All Roman roads of Britain"} <span class="arrow">→</span></a>
 			</p>
 		</nav>
 	</article>

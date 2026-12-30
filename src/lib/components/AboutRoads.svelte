@@ -92,8 +92,8 @@ let { roads, faq }: Props = $props();
 			<li><a href="/road/{road.key}">{road.name}</a></li>
 		{/each}
 	</ul>
-	<p class="more-link"><a href="/roads">All the roads, with maps and figures →</a></p>
-	<p class="more-link"><a href="/modern-roads">Which modern roads are Roman roads? →</a></p>
+	<p class="more-link"><a href="/roads">All the roads, with maps and figures <span class="arrow">→</span></a></p>
+	<p class="more-link"><a href="/modern-roads">Which modern roads are Roman roads? <span class="arrow">→</span></a></p>
 
 	<h2 class="title">Common questions</h2>
 	<FaqList items={faq} />

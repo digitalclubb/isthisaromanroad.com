@@ -16,7 +16,7 @@ Alongside the app there is a set of static, crawlable pages: `/roads` lists ever
 - **Location-partitioned static data** (a 1°×1° cell grid is the spatial index) + **Turf.js** for nearest-point queries
 - **@vite-pwa/sveltekit** (Workbox) for offline PWA: pages and assets precached, road cells and map tiles cached as you use them. The worker is registered in `+layout.svelte` and updates while the app is out of sight
 - **Cormorant Garamond** (display) + **Inter** (body), self-hosted via Fontsource
-- **Cloudflare Workers static assets** for hosting (`@sveltejs/adapter-static` → `build/`, configured in `wrangler.jsonc`; cache headers in `static/_headers`). Cloudflare Web Analytics is auto-injected at the edge, so there is no beacon in the code
+- **Cloudflare Workers static assets** for hosting (`@sveltejs/adapter-static` → `build/`, configured in `wrangler.jsonc`; cache headers in `static/_headers`). Cloudflare Web Analytics via the beacon in `src/app.html`, with the site set to "JS Snippet installation" in the Cloudflare dashboard
 - **Itiner-e** dataset (CC BY 4.0) for road geometry — see `scripts/build-roads.ts`
 
 A search shows the place it matched, with any others of the same name under "A different place?", since there are a good many Newports.

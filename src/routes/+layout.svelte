@@ -12,8 +12,19 @@ import cormorant500i from "@fontsource/cormorant-garamond/files/cormorant-garamo
 import cormorant500 from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url";
 import cormorant700 from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2?url";
 import { onMount } from "svelte";
+import { beforeNavigate } from "$app/navigation";
 
 const { children } = $props();
+
+// Without signal, open links as whole pages: the worker holds each page's HTML
+// but not the data request a client-side navigation makes, which ended in
+// "500 Internal Error" on a road page that was already on the phone.
+beforeNavigate(({ to, from, type, willUnload, cancel }) => {
+	if (navigator.onLine || willUnload || type === "popstate" || !to) return;
+	if (to.url.pathname === from?.url.pathname) return;
+	cancel();
+	location.href = to.url.href;
+});
 
 // The PWA service worker (see vite.config.ts for why this isn't injected).
 // Absolute path so nested routes register the root-scoped worker. Not built

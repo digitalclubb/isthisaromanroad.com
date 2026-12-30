@@ -3,7 +3,10 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		// interface PageData {}
-		// interface PageState {}
+		interface PageState {
+			/** Set on the history entry an answer opens, so Back closes it. */
+			asked?: boolean;
+		}
 		// interface Platform {}
 	}
 }

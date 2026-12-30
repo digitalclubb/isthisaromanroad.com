@@ -18,8 +18,8 @@ const { children } = $props();
 // Absolute path so nested routes register the root-scoped worker. Not built
 // in dev, so production only. Updates install in the background and wait;
 // a waiting worker is only activated while the app is hidden, and the page
-// then reloads before it's seen again, so an answer is never interrupted
-// (an answer left open is lost, once per update).
+// then reloads before it's seen again, so an answer is never interrupted.
+// One left open is restored after the reload (see snapshot in +page.svelte).
 // ponytail: activation covers every tab, so a second, visible tab can lose
 // old lazy chunks before its deferred reload. Fix in the worker (skipWaiting
 // only when all clients are hidden) if multi-tab use ever matters.

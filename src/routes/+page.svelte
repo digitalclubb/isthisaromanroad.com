@@ -1,4 +1,5 @@
 <script lang="ts">
+import { untrack } from "svelte";
 import { jsonLd, SITE } from "#lib/breadcrumbs.js";
 import AboutRoads from "#lib/components/AboutRoads.svelte";
 import Answer from "#lib/components/Answer.svelte";
@@ -17,6 +18,8 @@ import { roadKey } from "#lib/road-key.js";
 import type { LookupResult, RoadFeature, RoadIndex } from "#lib/roads.js";
 import { rasterise, shareOrDownload } from "#lib/share.js";
 import type { findStoryFor } from "#lib/stories.js";
+import { goto, snapshot } from "$app/navigation";
+import { page } from "$app/state";
 import type { PageData } from "./$types.js";
 
 type Props = { data: PageData };
@@ -124,7 +127,25 @@ function getGeolocation(): Promise<GeolocationPosition> {
 	});
 }
 
+/**
+ * An answer gets its own history entry, so the back gesture returns to the
+ * question. Without one it left the site, and closed the installed app.
+ */
+function openAnswer() {
+	if (!page.state.asked) goto("", { state: { asked: true }, shallow: true, persistState: true });
+}
+
+let opened = false;
+$effect(() => {
+	if (page.state.asked) opened = true;
+	else if (opened) {
+		opened = false;
+		untrack(clear);
+	}
+});
+
 async function askHere() {
+	openAnswer();
 	const id = ++requestId;
 	phase = "listening";
 	error = null;
@@ -147,6 +168,7 @@ async function askHere() {
 }
 
 async function askForPlace(query: string) {
+	openAnswer();
 	const id = ++requestId;
 	phase = "listening";
 	error = null;
@@ -191,6 +213,29 @@ async function choosePlace(choice: number) {
 }
 
 function reset() {
+	if (page.state.asked) history.back();
+	else clear();
+}
+
+// Reading "More on Watling Street" and coming back should find the answer
+// still there. Kept in sessionStorage by SvelteKit; never leaves the device.
+snapshot({
+	id: "answer",
+	capture: () =>
+		phase === "answered" && result
+			? $state.snapshot({ result, userPoint, accuracy, places, chosen })
+			: null,
+	restore: (saved) => {
+		if (!saved || !page.state.asked) return;
+		requestId++;
+		({ result, userPoint, accuracy, places, chosen } = saved);
+		phase = "answered";
+		// For the story and the rest of the road's line; the answer stands without.
+		ensureIndex().catch(() => {});
+	},
+});
+
+function clear() {
 	requestId++;
 	phase = "idle";
 	result = null;

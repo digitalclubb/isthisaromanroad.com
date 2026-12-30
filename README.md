@@ -21,6 +21,8 @@ Alongside the app there is a set of static, crawlable pages: `/roads` lists ever
 
 A search shows the place it matched, with any others of the same name under "A different place?", since there are a good many Newports.
 
+An answer has its own history entry, so the back gesture returns to the question, and it is restored after visiting a road page or reloading (kept in `sessionStorage`).
+
 ## Design language
 
 The current edition is **Editio II — Parchment & Walnut**: a muted, atmospheric palette grounded in actual Roman material colour (Pompeii terracotta, oxblood, verdigris, travertine, bronze) and a serif-led type system (Cormorant Garamond for the display headlines and italic Latin names, Inter for everything else). Design tokens live in `src/app.css`; the same names work as Tailwind v4 `@theme` variables if the project ever migrates.

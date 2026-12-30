@@ -78,7 +78,7 @@ Palette tokens live in `src/app.css`:
 | `--gold-soft` Old gold | `#c8a35a` | Highlights |
 
 Typography:
-- Display: **Cormorant Garamond** 700 + 500 italic
+- Display and reading text: **Cormorant Garamond** 700, 500 and 500 italic. Load every weight used: a missing 500 silently renders as 700
 - Body: **Inter Variable**
 - **Roman names always render in italic small caps with a thin gold underline.** This is the most important typographic convention in the project.
 - Old-style numerals (`font-feature-settings: "onum"`) wherever figures sit next to serif type.

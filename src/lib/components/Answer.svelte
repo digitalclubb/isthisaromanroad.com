@@ -124,7 +124,6 @@ const dir = $derived(bearingToWords(result.bearingFromUser));
 		letter-spacing: 0.04em;
 		border-bottom: 1px solid var(--gold);
 		padding-bottom: 1px;
-		white-space: nowrap;
 	}
 	.emph {
 		font-style: italic;

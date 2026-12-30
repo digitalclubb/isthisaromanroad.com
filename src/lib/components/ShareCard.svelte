@@ -292,7 +292,6 @@ function projectPoint(
 		letter-spacing: 0.04em;
 		border-bottom: 2px solid var(--p-gold);
 		padding-bottom: 2px;
-		white-space: nowrap;
 	}
 	.sketch {
 		grid-column: 2;

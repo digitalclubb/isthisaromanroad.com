@@ -2,6 +2,7 @@
 
 @import "@fontsource-variable/inter";
 @import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/cormorant-garamond/500.css";
 @import "@fontsource/cormorant-garamond/500-italic.css";
 
 /*
@@ -151,6 +152,17 @@ details:focus-visible {
 /* Focused by script to announce an answer; not a control, so no ring. */
 [tabindex="-1"]:focus {
 	outline: none;
+}
+
+/* No lone last word under a short line, and no "to-day" in running text. */
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
+p {
+	text-wrap: pretty;
+	hyphenate-limit-chars: 9 4 4;
 }
 
 button {

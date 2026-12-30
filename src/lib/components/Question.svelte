@@ -81,7 +81,7 @@ function toggleSearch() {
 		font-size: clamp(1rem, 3vw, 1.15rem);
 		color: var(--ink-soft);
 		margin: -0.4rem 0 0.3rem;
-		max-width: 28ch;
+		text-wrap: balance;
 		line-height: 1.4;
 	}
 	.ask {

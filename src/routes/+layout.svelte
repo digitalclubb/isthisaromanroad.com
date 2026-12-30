@@ -1,15 +1,16 @@
 <script lang="ts">
 import "../app.css";
 
-// Preload the three latin webfonts we actually paint with. Vite rewrites
+// Preload the three latin webfonts the first screen paints with. Inter sets
+// only small print, so it can arrive with the CSS. Vite rewrites
 // the `?url` imports to content-hashed asset paths matching the URLs the
 // `@font-face` rules from Fontsource will request — so the browser fetches
 // in parallel with the CSS instead of waiting for CSS parse to discover
 // the @font-face. Eliminates the FOUT (parchment momentarily set in
 // Georgia + system sans) that swap+no-preload would otherwise show.
 import cormorant500i from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2?url";
+import cormorant500 from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url";
 import cormorant700 from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2?url";
-import interWght from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import { onMount } from "svelte";
 
 const { children } = $props();
@@ -52,7 +53,7 @@ onMount(() => {
 <svelte:head>
 	<link rel="preload" href={cormorant700} as="font" type="font/woff2" crossorigin="anonymous" />
 	<link rel="preload" href={cormorant500i} as="font" type="font/woff2" crossorigin="anonymous" />
-	<link rel="preload" href={interWght} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={cormorant500} as="font" type="font/woff2" crossorigin="anonymous" />
 </svelte:head>
 
 {@render children()}

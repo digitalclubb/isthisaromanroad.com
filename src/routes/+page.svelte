@@ -376,7 +376,7 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 					<details class="more elsewhere">
 						<summary>A different place?</summary>
 						<ul role="list">
-							{#each places as p, i (p.label)}
+							{#each places as p, i (`${p.lat},${p.lng},${i}`)}
 								{#if i !== chosen}
 									<li><button type="button" onclick={() => choosePlace(i)}>{p.label}</button></li>
 								{/if}
@@ -459,7 +459,7 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 {#if phase === "answered" && result}
 	<div class="share-host" bind:this={shareCardEl} aria-hidden="true" inert>
 		{#if tier}
-			<ShareCard {result} {tier} {roadSegments} {userPoint} place={place?.short ?? null} />
+			<ShareCard {result} {tier} {roadSegments} {userPoint} searched={place !== null} town={place?.town ?? null} />
 		{/if}
 	</div>
 {/if}

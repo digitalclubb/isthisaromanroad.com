@@ -119,6 +119,13 @@ export function formatDistance(m: number, miles = usesMiles()): string {
 	return `${round(m / 1000)} km`;
 }
 
+/** Whole miles or kilometres, for the share card: exact figures locate a house. */
+export function roughDistance(m: number, miles = usesMiles()): string {
+	const n = Math.round(m / (miles ? METRES_PER_MILE : 1000));
+	if (n < 1) return miles ? "under a mile" : "under 1 km";
+	return miles ? `about ${n} ${n === 1 ? "mile" : "miles"}` : `about ${n} km`;
+}
+
 /**
  * First sentence of a block of authored HTML, tags stripped. Used for the
  * hub's per-road teaser; meta descriptions are hand-written `summary` fields.

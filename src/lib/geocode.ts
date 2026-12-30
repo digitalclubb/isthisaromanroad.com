@@ -21,6 +21,8 @@ export type GeocodeResult = {
 	label: string;
 	/** Its first two parts, enough to recognise: "Newport, Telford and Wrekin". */
 	short: string;
+	/** Town and county only, for the share card; null if neither is known. */
+	town: string | null;
 };
 
 export async function geocode(query: string, signal?: AbortSignal): Promise<GeocodeResult[]> {
@@ -33,7 +35,7 @@ export async function geocode(query: string, signal?: AbortSignal): Promise<Geoc
 			q: query,
 			format: "jsonv2",
 			limit: "5",
-			addressdetails: "0",
+			addressdetails: "1",
 		});
 		const res = await fetch(`${ENDPOINT}?${params}`, {
 			headers: { Accept: "application/json" },
@@ -46,16 +48,20 @@ export async function geocode(query: string, signal?: AbortSignal): Promise<Geoc
 			lat: string;
 			lon: string;
 			display_name: string;
+			address?: Record<string, string>;
 		}>;
 		// The same place often comes back twice, as a point and as a boundary.
-		const unique = data.filter(
-			(d, i) => data.findIndex((o) => o.display_name === d.display_name) === i,
-		);
+		const same = (a: (typeof data)[number], b: (typeof data)[number]) =>
+			a.display_name === b.display_name &&
+			Math.abs(Number(a.lat) - Number(b.lat)) < 0.1 &&
+			Math.abs(Number(a.lon) - Number(b.lon)) < 0.1;
+		const unique = data.filter((d, i) => data.findIndex((o) => same(o, d)) === i);
 		return unique.map((d) => ({
 			lat: Number.parseFloat(d.lat),
 			lng: Number.parseFloat(d.lon),
 			label: d.display_name,
 			short: d.display_name.split(", ").slice(0, 2).join(", "),
+			town: townOf(d.address),
 		}));
 	} catch (e) {
 		if (controller.signal.aborted && !signal?.aborted) {
@@ -68,6 +74,11 @@ export async function geocode(query: string, signal?: AbortSignal): Promise<Geoc
 	} finally {
 		clearTimeout(timer);
 	}
+}
+
+function townOf(address: Record<string, string> = {}): string | null {
+	const town = address.city ?? address.town ?? address.village;
+	return [town, address.county].filter(Boolean).join(", ") || null;
 }
 
 function mergeSignals(a: AbortSignal, b: AbortSignal): AbortSignal {

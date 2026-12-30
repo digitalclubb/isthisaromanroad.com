@@ -1,5 +1,5 @@
 <script lang="ts">
-import { type AnswerTier, bearingToWords, formatDistance, roadDisplayName } from "#lib/format.js";
+import { type AnswerTier, bearingToWords, roadDisplayName, roughDistance } from "#lib/format.js";
 import type { LookupResult, RoadFeature } from "#lib/roads.js";
 import { PALETTE } from "#lib/theme.js";
 
@@ -8,10 +8,12 @@ type Props = {
 	tier: AnswerTier;
 	roadSegments: RoadFeature[];
 	userPoint: [number, number] | null;
-	/** The searched place, or null when the answer is for where the user stands. */
-	place?: string | null;
+	/** Whether the answer is for a searched place rather than where the user stands. */
+	searched?: boolean;
+	/** The searched place's town. Never its street or postcode. */
+	town?: string | null;
 };
-let { result, tier, roadSegments, userPoint, place = null }: Props = $props();
+let { result, tier, roadSegments, userPoint, searched = false, town = null }: Props = $props();
 
 const CARD_W = 1200;
 const CARD_H = 630;
@@ -35,7 +37,7 @@ const cardStyle = `
 	`;
 
 const name = $derived(roadDisplayName(result.road));
-const dist = $derived(formatDistance(result.distanceMeters));
+const dist = $derived(roughDistance(result.distanceMeters));
 const dir = $derived(bearingToWords(result.bearingFromUser));
 const word = $derived(
 	tier === "out"
@@ -52,23 +54,29 @@ const subPrefix = $derived(
 	tier === "out" || tier === "unsure"
 		? "The nearest known line is"
 		: tier === "walking"
-			? place
+			? searched
 				? "It stands on the line of"
 				: "And you’re walking the line of"
 			: tier === "on"
-				? `${place ? "It stands" : "You stand"} on the line of`
+				? `${searched ? "It stands" : "You stand"} on the line of`
 				: tier === "close"
 					? "Close to"
 					: "The nearest is",
 );
 // Closing punctuation: tiers that show distance get a comma so the sub-line
-// can continue with "..., 320m east of here."; the others
+// can continue with "..., about 3 miles east."; the others
 // end with a full stop after the road name.
-const showsDistance = $derived(tier === "out" || tier === "close" || tier === "far");
+const showsDistance = $derived(tier === "out" || tier === "far");
 
-// Two decimals is about a kilometre. The card gets posted in public, and
-// "ask the road" is often tapped at home: four decimals named the house.
-const coords = $derived(userPoint ? `${formatLat(userPoint[1])} · ${formatLng(userPoint[0])}` : "");
+// The card gets posted in public, and "ask the road" is often tapped at home.
+// Everything on it works from this point, rounded to about a kilometre: the
+// sketch is to scale, so an exact dot beside a named road locates a house.
+const publicPoint = $derived<[number, number] | null>(
+	userPoint ? [Number(userPoint[0].toFixed(2)), Number(userPoint[1].toFixed(2))] : null,
+);
+const coords = $derived(
+	publicPoint ? `${formatLat(publicPoint[1])} · ${formatLng(publicPoint[0])}` : "",
+);
 
 function formatLat(lat: number) {
 	const h = lat >= 0 ? "N" : "S";
@@ -83,10 +91,19 @@ function formatLng(lng: number) {
 // point into the share-card SVG. One pass: compute the bbox of all coords
 // across all segments + user point, fit to the sketch viewport, project,
 // then emit one SVG path with multiple sub-paths (one M per segment).
-const pathD = $derived(buildPath(roadSegments, userPoint, SKETCH_W, SKETCH_H));
-const pointMarker = $derived(
-	userPoint ? projectPoint(roadSegments, userPoint, SKETCH_W, SKETCH_H) : null,
-);
+// On a short road the rounding would show as a dot well off the line, so the
+// dot is left out.
+const MIN_DOT_SPAN_DEG = 0.3;
+const dot = $derived.by(() => {
+	const lines = gatherLines(roadSegments);
+	if (!publicPoint || lines.length === 0) return null;
+	const b = bboxOf(lines, null);
+	return Math.max(b.maxLng - b.minLng, b.maxLat - b.minLat) >= MIN_DOT_SPAN_DEG
+		? publicPoint
+		: null;
+});
+const pathD = $derived(buildPath(roadSegments, dot, SKETCH_W, SKETCH_H));
+const pointMarker = $derived(dot ? projectPoint(roadSegments, dot, SKETCH_W, SKETCH_H) : null);
 
 function gatherLines(segments: RoadFeature[]): number[][][] {
 	const lines: number[][][] = [];
@@ -213,7 +230,7 @@ function projectPoint(
 		</svg>
 
 		<div class="footer">
-			{#if place}<span>{place}</span>{:else if coords}<span class="coords">{coords}</span>{/if}
+			{#if town}<span>{town}</span>{:else if coords}<span class="coords">{coords}</span>{/if}
 			<span class="url">isthisaromanroad.com</span>
 		</div>
 	</div>

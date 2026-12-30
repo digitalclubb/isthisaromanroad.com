@@ -21,6 +21,8 @@ Alongside the app there is a set of static, crawlable pages: `/roads` lists ever
 
 A search shows the place it matched, with any others of the same name under "A different place?", since there are a good many Newports.
 
+The share card is made for posting in public, so it carries only a position rounded to about a kilometre, a whole-number distance and, for a search, the town.
+
 An answer has its own history entry, so the back gesture returns to the question, and it is restored after visiting a road page or reloading (kept in `sessionStorage`).
 
 ## Design language

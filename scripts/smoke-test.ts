@@ -5,7 +5,12 @@
  * Usage: node --experimental-strip-types scripts/smoke-test.ts
  */
 import { readdir, readFile } from "node:fs/promises";
-import { answerTierFor, bearingToCompass, formatDistance } from "../src/lib/format.ts";
+import {
+	answerTierFor,
+	bearingToCompass,
+	formatDistance,
+	roughDistance,
+} from "../src/lib/format.ts";
 import { ROAD_LIST } from "../src/lib/road-list.ts";
 import { type CellFetch, loadRoadIndex } from "../src/lib/roads.ts";
 import { STORIES, segmentsForStory } from "../src/lib/stories.ts";
@@ -107,6 +112,19 @@ for (const [metres, miles, want] of distances) {
 	const got = formatDistance(metres, miles);
 	if (got !== want) {
 		console.error(`\nformatDistance(${metres}, ${miles}): "${got}", expected "${want}"`);
+		process.exit(1);
+	}
+}
+
+// The share card must never carry an exact distance.
+for (const [metres, miles, want] of [
+	[300, true, "under a mile"],
+	[1700, true, "about 1 mile"],
+	[5230, false, "about 5 km"],
+] as const) {
+	const got = roughDistance(metres, miles);
+	if (got !== want) {
+		console.error(`\nroughDistance(${metres}, ${miles}): "${got}", expected "${want}"`);
 		process.exit(1);
 	}
 }

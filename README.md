@@ -19,6 +19,8 @@ Alongside the app there is a set of static, crawlable pages: `/roads` lists ever
 - **Cloudflare Workers static assets** for hosting (`@sveltejs/adapter-static` → `build/`, configured in `wrangler.jsonc`; cache headers in `static/_headers`). Cloudflare Web Analytics via the beacon in `src/app.html` (edge auto-injection skips Worker responses)
 - **Itiner-e** dataset (CC BY 4.0) for road geometry — see `scripts/build-roads.ts`
 
+A search shows the place it matched, with any others of the same name under "A different place?", since there are a good many Newports.
+
 ## Design language
 
 The current edition is **Editio II — Parchment & Walnut**: a muted, atmospheric palette grounded in actual Roman material colour (Pompeii terracotta, oxblood, verdigris, travertine, bronze) and a serif-led type system (Cormorant Garamond for the display headlines and italic Latin names, Inter for everything else). Design tokens live in `src/app.css`; the same names work as Tailwind v4 `@theme` variables if the project ever migrates.

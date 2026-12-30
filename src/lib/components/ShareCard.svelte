@@ -8,8 +8,10 @@ type Props = {
 	tier: AnswerTier;
 	roadSegments: RoadFeature[];
 	userPoint: [number, number] | null;
+	/** The searched place, or null when the answer is for where the user stands. */
+	place?: string | null;
 };
-let { result, tier, roadSegments, userPoint }: Props = $props();
+let { result, tier, roadSegments, userPoint, place = null }: Props = $props();
 
 const CARD_W = 1200;
 const CARD_H = 630;
@@ -50,9 +52,11 @@ const subPrefix = $derived(
 	tier === "out" || tier === "unsure"
 		? "The nearest known line is"
 		: tier === "walking"
-			? "And you're walking the line of"
+			? place
+				? "It stands on the line of"
+				: "And you're walking the line of"
 			: tier === "on"
-				? "You stand on the line of"
+				? `${place ? "It stands" : "You stand"} on the line of`
 				: tier === "close"
 					? "Close to"
 					: "The nearest is",
@@ -207,7 +211,7 @@ function projectPoint(
 		</svg>
 
 		<div class="footer">
-			{#if coords}<span class="coords">{coords}</span>{/if}
+			{#if place}<span>{place}</span>{:else if coords}<span class="coords">{coords}</span>{/if}
 			<span class="url">isthisaromanroad.com</span>
 		</div>
 	</div>

@@ -17,7 +17,10 @@ const ENDPOINT = "https://nominatim.openstreetmap.org/search";
 export type GeocodeResult = {
 	lat: number;
 	lng: number;
+	/** Nominatim's full name: "Newport, Telford and Wrekin, England, TF10 7AB, United Kingdom". */
 	label: string;
+	/** Its first two parts, enough to recognise: "Newport, Telford and Wrekin". */
+	short: string;
 };
 
 export async function geocode(query: string, signal?: AbortSignal): Promise<GeocodeResult[]> {
@@ -42,10 +45,15 @@ export async function geocode(query: string, signal?: AbortSignal): Promise<Geoc
 			lon: string;
 			display_name: string;
 		}>;
-		return data.map((d) => ({
+		// The same place often comes back twice, as a point and as a boundary.
+		const unique = data.filter(
+			(d, i) => data.findIndex((o) => o.display_name === d.display_name) === i,
+		);
+		return unique.map((d) => ({
 			lat: Number.parseFloat(d.lat),
 			lng: Number.parseFloat(d.lon),
 			label: d.display_name,
+			short: d.display_name.split(", ").slice(0, 2).join(", "),
 		}));
 	} catch {
 		if (controller.signal.aborted && !signal?.aborted) {

@@ -12,7 +12,7 @@ import SiteFooter from "#lib/components/SiteFooter.svelte";
 import Wordmark from "#lib/components/Wordmark.svelte";
 import { errorMessage, UserFacingError } from "#lib/errors.js";
 import { answerTierFor, roadNarrative, roadSubtitle } from "#lib/format.js";
-import { geocode } from "#lib/geocode.js";
+import { type GeocodeResult, geocode } from "#lib/geocode.js";
 import { roadKey } from "#lib/road-key.js";
 import type { LookupResult, RoadFeature, RoadIndex } from "#lib/roads.js";
 import { rasterise, shareOrDownload } from "#lib/share.js";
@@ -64,6 +64,10 @@ let result = $state<LookupResult | null>(null);
 let userPoint = $state<[number, number] | null>(null);
 // Radius of the location fix in metres; 0 for a searched place.
 let accuracy = $state(0);
+// What a search matched, best first; empty when the answer is for "here".
+let places = $state.raw<GeocodeResult[]>([]);
+let chosen = $state(0);
+const place = $derived(places[chosen] ?? null);
 let error = $state<string | null>(null);
 
 let idx = $state<RoadIndex | null>(null);
@@ -129,6 +133,7 @@ async function askHere() {
 		if (id !== requestId) return;
 		userPoint = [pos.coords.longitude, pos.coords.latitude];
 		accuracy = pos.coords.accuracy;
+		places = [];
 		const r = await i.findNearest(pos.coords.longitude, pos.coords.latitude);
 		if (id !== requestId) return;
 		result = r;
@@ -146,20 +151,37 @@ async function askForPlace(query: string) {
 	phase = "listening";
 	error = null;
 	try {
-		const i = await ensureIndex();
-		const hits = await geocode(query);
+		const [i, hits] = await Promise.all([ensureIndex(), geocode(query)]);
 		if (id !== requestId) return;
-		if (hits.length === 0) {
-			error = `No place matched "${query}".`;
-			phase = "error";
-			return;
-		}
-		userPoint = [hits[0].lng, hits[0].lat];
-		accuracy = 0;
-		const r = await i.findNearest(hits[0].lng, hits[0].lat);
+		if (hits.length === 0) throw new UserFacingError(`No place matched "${query}".`);
+		await answerPlace(i, hits, 0, id);
+	} catch (e) {
 		if (id !== requestId) return;
-		result = r;
-		phase = "answered";
+		error = errorMessage(e);
+		result = null;
+		phase = "error";
+	}
+}
+
+async function answerPlace(i: RoadIndex, hits: GeocodeResult[], choice: number, id: number) {
+	const hit = hits[choice];
+	const r = await i.findNearest(hit.lng, hit.lat);
+	if (id !== requestId) return;
+	userPoint = [hit.lng, hit.lat];
+	accuracy = 0;
+	places = hits;
+	chosen = choice;
+	result = r;
+	phase = "answered";
+}
+
+/** The search matched a different Newport: answer for the one they meant. */
+async function choosePlace(choice: number) {
+	const id = ++requestId;
+	const hits = places;
+	phase = "listening";
+	try {
+		await answerPlace(await ensureIndex(), hits, choice, id);
 	} catch (e) {
 		if (id !== requestId) return;
 		error = errorMessage(e);
@@ -173,6 +195,7 @@ function reset() {
 	phase = "idle";
 	result = null;
 	userPoint = null;
+	places = [];
 	error = null;
 }
 
@@ -282,7 +305,19 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 			{:else if phase === "listening"}
 				<Listening />
 			{:else if phase === "answered" && result}
-				{#if tier}<Answer {result} {tier} {accuracy} />{/if}
+				{#if tier}<Answer {result} {tier} {accuracy} place={place?.short ?? null} />{/if}
+				{#if places.length > 1}
+					<details class="more elsewhere">
+						<summary>A different place?</summary>
+						<ul role="list">
+							{#each places as p, i (p.label)}
+								{#if i !== chosen}
+									<li><button type="button" onclick={() => choosePlace(i)}>{p.label}</button></li>
+								{/if}
+							{/each}
+						</ul>
+					</details>
+				{/if}
 
 				<div class="map-frame">
 					<RoadMap
@@ -358,7 +393,7 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 {#if phase === "answered" && result}
 	<div class="share-host" bind:this={shareCardEl} aria-hidden="true" inert>
 		{#if tier}
-			<ShareCard {result} {tier} {roadSegments} {userPoint} />
+			<ShareCard {result} {tier} {roadSegments} {userPoint} place={place?.short ?? null} />
 		{/if}
 	</div>
 {/if}
@@ -470,6 +505,30 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 		margin: 0 0 0.5rem;
 		font-size: 0.85rem;
 		text-transform: lowercase;
+	}
+	.elsewhere {
+		margin-top: 0.75rem;
+	}
+	.elsewhere ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.elsewhere button {
+		min-height: 44px;
+		padding: 0.4rem 0;
+		text-align: left;
+		font-family: var(--font-display);
+		font-size: 1.05rem;
+		line-height: 1.35;
+		color: var(--ink);
+		text-decoration: underline;
+		text-decoration-color: var(--gold);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+	}
+	.elsewhere button:hover {
+		color: var(--brand);
 	}
 	.cite {
 		margin-top: 0.6rem;

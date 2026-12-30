@@ -8,8 +8,10 @@ type Props = {
 	tier: AnswerTier;
 	/** Radius of the location fix in metres. */
 	accuracy?: number;
+	/** The searched place this answers for, or null for where the user stands. */
+	place?: string | null;
 };
-let { result, tier, accuracy = 0 }: Props = $props();
+let { result, tier, accuracy = 0, place = null }: Props = $props();
 
 const name = $derived(roadDisplayName(result.road));
 const dist = $derived(formatDistance(result.distanceMeters));
@@ -17,6 +19,7 @@ const dir = $derived(bearingToWords(result.bearingFromUser));
 </script>
 
 <div class="answer" aria-live="polite" aria-atomic="true">
+	{#if place}<p class="place">{place}</p>{/if}
 	{#if tier === "out"}
 		<h2 class="word">Out of reach.</h2>
 		<RuleGold animated />
@@ -42,14 +45,15 @@ const dir = $derived(bearingToWords(result.bearingFromUser));
 		<h2 class="word">Yes.</h2>
 		<RuleGold animated />
 		<p class="sub">
-			And you're <em class="emph">walking</em> the line of
+			{#if place}It stands{:else}And you're <em class="emph">walking</em>{/if}
+			{place ? "on the line of" : "the line of"}
 			{#if name}<em class="roman">{name}</em>.{:else}an unnamed Roman road.{/if}
 		</p>
 	{:else if tier === "on"}
 		<h2 class="word">Yes.</h2>
 		<RuleGold animated />
 		<p class="sub">
-			You stand on the line of
+			{place ? "It stands" : "You stand"} on the line of
 			{#if name}<em class="roman">{name}</em>.{:else}an unnamed Roman road.{/if}
 		</p>
 	{:else if tier === "close"}
@@ -75,6 +79,15 @@ const dir = $derived(bearingToWords(result.bearingFromUser));
 	.answer {
 		text-align: left;
 		padding: clamp(1rem, 3vh, 1.5rem) 0 0;
+	}
+	.place {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 500;
+		font-size: clamp(1.1rem, 3.8vw, 1.4rem);
+		line-height: 1.3;
+		color: var(--ink);
+		margin: 0 0 0.4rem;
 	}
 	.word {
 		font-family: var(--font-display);

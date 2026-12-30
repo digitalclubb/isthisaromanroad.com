@@ -19,20 +19,14 @@ let { label = "Asking the road…" }: Props = $props();
 		color: var(--ink-soft);
 		animation: breathe 2.4s ease-in-out infinite;
 	}
+	/* Breathes between two inks rather than fading: every frame passes AA. */
 	@keyframes breathe {
 		0%,
 		100% {
-			opacity: 0.5;
+			color: var(--ink-soft);
 		}
 		50% {
-			opacity: 1;
-		}
-	}
-	/* Reduced motion: the global reset would freeze us at opacity 0.5 (the
-	   keyframe at 0%), which fails AA. Pin opacity to 1 explicitly. */
-	@media (prefers-reduced-motion: reduce) {
-		.line {
-			opacity: 1;
+			color: var(--ink);
 		}
 	}
 </style>

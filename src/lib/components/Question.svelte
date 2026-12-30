@@ -38,7 +38,7 @@ function toggleSearch() {
 	<p class="tag">A small oracle for the road ahead.</p>
 
 	{#if !showSearch}
-		<button class="ask" type="button" onclick={onAsk} {disabled} aria-label="Use my location to find the nearest Roman road">
+		<button class="ask" type="button" onclick={onAsk} {disabled} aria-label="Ask the road: use my location to find the nearest Roman road">
 			Ask the road
 		</button>
 		<button class="text-link" type="button" onclick={toggleSearch}>
@@ -149,7 +149,7 @@ function toggleSearch() {
 		font-size: 1.05rem;
 		background: var(--surface);
 		color: var(--ink);
-		border: 1px solid var(--surface-deep);
+		border: 1px solid var(--ink-soft);
 		border-radius: 999px;
 	}
 	.search input::placeholder {

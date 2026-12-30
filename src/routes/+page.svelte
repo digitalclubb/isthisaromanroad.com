@@ -1,5 +1,5 @@
 <script lang="ts">
-import { untrack } from "svelte";
+import { tick, untrack } from "svelte";
 import { jsonLd, SITE } from "#lib/breadcrumbs.js";
 import AboutRoads from "#lib/components/AboutRoads.svelte";
 import Answer from "#lib/components/Answer.svelte";
@@ -144,6 +144,12 @@ $effect(() => {
 	}
 });
 
+/** Screen readers and keyboards follow the page from question to answer. */
+async function focusOn(selector: string) {
+	await tick();
+	document.querySelector<HTMLElement>(selector)?.focus();
+}
+
 async function askHere() {
 	openAnswer();
 	const id = ++requestId;
@@ -159,11 +165,13 @@ async function askHere() {
 		if (id !== requestId) return;
 		result = r;
 		phase = "answered";
+		focusOn(".word");
 	} catch (e) {
 		if (id !== requestId) return;
 		error = errorMessage(e);
 		result = null;
 		phase = "error";
+		focusOn(".word");
 	}
 }
 
@@ -182,6 +190,7 @@ async function askForPlace(query: string) {
 		error = errorMessage(e);
 		result = null;
 		phase = "error";
+		focusOn(".word");
 	}
 }
 
@@ -195,6 +204,7 @@ async function answerPlace(i: RoadIndex, hits: GeocodeResult[], choice: number, 
 	chosen = choice;
 	result = r;
 	phase = "answered";
+	focusOn(".word");
 }
 
 /** The search matched a different Newport: answer for the one they meant. */
@@ -209,6 +219,7 @@ async function choosePlace(choice: number) {
 		error = errorMessage(e);
 		result = null;
 		phase = "error";
+		focusOn(".word");
 	}
 }
 
@@ -238,6 +249,7 @@ snapshot({
 function clear() {
 	requestId++;
 	phase = "idle";
+	focusOn(".ask");
 	result = null;
 	userPoint = null;
 	places = [];
@@ -338,7 +350,7 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 	<div class="screen">
 		<header class="masthead" class:minimised>
 			{#if phase !== "idle"}
-				<button class="home" type="button" onclick={reset} aria-label="Ask another question">
+				<button class="home" type="button" onclick={reset} aria-label="Is this a Roman road? Ask another question">
 					<Wordmark minimised />
 				</button>
 			{/if}
@@ -410,14 +422,14 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 					<p class="share-error" role="alert">{shareError}</p>
 				{/if}
 			{:else if phase === "answered" && !result}
-				<div class="error" aria-live="polite">
-					<h2 class="word">Beyond the roads.</h2>
+				<div class="error">
+					<h2 class="word" tabindex="-1">Beyond the roads.</h2>
 					<p class="sub">No Roman road for hundreds of miles. You're well outside the empire's reach.</p>
 				</div>
 				<AskAgain onAskAgain={reset} />
 			{:else if phase === "error"}
-				<div class="error" aria-live="polite">
-					<h2 class="word">Hmm.</h2>
+				<div class="error">
+					<h2 class="word" tabindex="-1">Hmm.</h2>
 					<p class="sub">{error}</p>
 				</div>
 				<AskAgain onAskAgain={reset} />
@@ -577,7 +589,6 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 	}
 	.cite {
 		margin-top: 0.6rem;
-		opacity: 0.7;
 		font-size: 0.85rem;
 	}
 

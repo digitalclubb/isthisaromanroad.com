@@ -148,6 +148,11 @@ details:focus-visible {
 	border-radius: 6px;
 }
 
+/* Focused by script to announce an answer; not a control, so no ring. */
+[tabindex="-1"]:focus {
+	outline: none;
+}
+
 button {
 	font: inherit;
 	cursor: pointer;

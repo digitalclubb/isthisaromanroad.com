@@ -101,7 +101,8 @@ Explicit anti-references — this should never look like:
 ### Accessibility
 
 - **WCAG AA floor, AAA where cheap.** Verify contrast on every change.
-- `prefers-reduced-motion` honoured globally; explicit overrides where the default reset would degrade contrast (see `Listening.svelte`).
+- `prefers-reduced-motion` honoured globally. Animate between AA-passing colours rather than opacity (see `Listening.svelte`).
+- Each answer moves focus to its headline, which is what announces it.
 - Every interactive element: ≥44px tap target, 3px gold focus ring with 3px offset.
 - Light- and dark-mode palettes both AA-verified. Don't optimise the dark variant just for "looks cool" without re-running contrast.
 - Native disclosure (`<details>`) preferred over JS modals.

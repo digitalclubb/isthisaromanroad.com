@@ -18,10 +18,12 @@ const dist = $derived(formatDistance(result.distanceMeters));
 const dir = $derived(bearingToWords(result.bearingFromUser));
 </script>
 
-<div class="answer" aria-live="polite" aria-atomic="true">
+<!-- The headline takes focus when the answer lands (see +page.svelte), which
+     announces it. A live region inserted with its text already in it does not. -->
+<div class="answer">
 	{#if place}<p class="place">{place}</p>{/if}
 	{#if tier === "out"}
-		<h2 class="word">Out of reach.</h2>
+		<h2 class="word" tabindex="-1">Out of reach.</h2>
 		<RuleGold animated />
 		<p class="sub">
 			The Romans didn't build this far.
@@ -34,7 +36,7 @@ const dir = $derived(bearingToWords(result.bearingFromUser));
 			{dist} {dir}.
 		</p>
 	{:else if tier === "unsure"}
-		<h2 class="word">Perhaps.</h2>
+		<h2 class="word" tabindex="-1">Perhaps.</h2>
 		<RuleGold animated />
 		<p class="sub">
 			Your location is only known to within {formatDistance(accuracy)}.
@@ -42,7 +44,7 @@ const dir = $derived(bearingToWords(result.bearingFromUser));
 			{#if name}<em class="roman">{name}</em>.{:else}an unnamed Roman road.{/if}
 		</p>
 	{:else if tier === "walking"}
-		<h2 class="word">Yes.</h2>
+		<h2 class="word" tabindex="-1">Yes.</h2>
 		<RuleGold animated />
 		<p class="sub">
 			{#if place}It stands{:else}And you're <em class="emph">walking</em>{/if}
@@ -50,14 +52,14 @@ const dir = $derived(bearingToWords(result.bearingFromUser));
 			{#if name}<em class="roman">{name}</em>.{:else}an unnamed Roman road.{/if}
 		</p>
 	{:else if tier === "on"}
-		<h2 class="word">Yes.</h2>
+		<h2 class="word" tabindex="-1">Yes.</h2>
 		<RuleGold animated />
 		<p class="sub">
 			{place ? "It stands" : "You stand"} on the line of
 			{#if name}<em class="roman">{name}</em>.{:else}an unnamed Roman road.{/if}
 		</p>
 	{:else if tier === "close"}
-		<h2 class="word">Nearly.</h2>
+		<h2 class="word" tabindex="-1">Nearly.</h2>
 		<RuleGold animated />
 		<p class="sub">
 			Close to
@@ -65,7 +67,7 @@ const dir = $derived(bearingToWords(result.bearingFromUser));
 			{dist} {dir}.
 		</p>
 	{:else}
-		<h2 class="word">Probably not.</h2>
+		<h2 class="word" tabindex="-1">Probably not.</h2>
 		<RuleGold animated />
 		<p class="sub">
 			The nearest is

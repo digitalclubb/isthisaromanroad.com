@@ -23,7 +23,7 @@ A search shows the place it matched, with any others of the same name under "A d
 
 The share card is made for posting in public, so it carries only a position rounded to about a kilometre, a whole-number distance and, for a search, the town.
 
-An answer has its own history entry, so the back gesture returns to the question, and it is restored after visiting a road page or reloading (kept in `sessionStorage`).
+An answer has its own history entry, so the back gesture returns to the question, and it is restored after visiting a road page or reloading (kept in `sessionStorage`; an answer for "here" expires after half an hour).
 
 ## Design language
 

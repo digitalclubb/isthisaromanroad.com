@@ -67,6 +67,7 @@ let accuracy = $state(0);
 // What a search matched, best first; empty when the answer is for "here".
 let places = $state.raw<GeocodeResult[]>([]);
 let chosen = $state(0);
+let answeredAt = 0;
 const place = $derived(places[chosen] ?? null);
 let error = $state<string | null>(null);
 
@@ -173,6 +174,7 @@ async function askHere() {
 		const r = await i.findNearest(pos.coords.longitude, pos.coords.latitude);
 		if (id !== requestId) return;
 		result = r;
+		answeredAt = Date.now();
 		phase = "answered";
 		focusOn(".word");
 	} catch (e) {
@@ -212,6 +214,7 @@ async function answerPlace(i: RoadIndex, hits: GeocodeResult[], choice: number, 
 	places = hits;
 	chosen = choice;
 	result = r;
+	answeredAt = Date.now();
 	phase = "answered";
 	focusOn(".word");
 }
@@ -232,23 +235,34 @@ async function choosePlace(choice: number) {
 	}
 }
 
+// Going back takes a moment, and a second tap in that moment would go back
+// twice and leave the site.
+let closing = false;
+
 function reset() {
-	if (page.state.asked) history.back();
-	else clear();
+	if (closing) return;
+	if (page.state.asked) {
+		closing = true;
+		history.back();
+	} else clear();
 }
+
+// A phone may reload a forgotten tab hours later, somewhere else entirely.
+const HERE_EXPIRES_MS = 30 * 60_000;
 
 // Reading "More on Watling Street" and coming back should find the answer
 // still there. Kept in sessionStorage by SvelteKit; never leaves the device.
 snapshot({
 	id: "answer",
 	capture: () =>
-		phase === "answered" && result
-			? $state.snapshot({ result, userPoint, accuracy, places, chosen })
+		phase === "answered"
+			? $state.snapshot({ result, userPoint, accuracy, places, chosen, answeredAt })
 			: null,
 	restore: (saved) => {
 		if (!saved || !page.state.asked) return;
+		if (saved.places.length === 0 && Date.now() - saved.answeredAt > HERE_EXPIRES_MS) return;
 		requestId++;
-		({ result, userPoint, accuracy, places, chosen } = saved);
+		({ result, userPoint, accuracy, places, chosen, answeredAt } = saved);
 		phase = "answered";
 		// For the story and the rest of the road's line; the answer stands without.
 		ensureIndex().catch(() => {});
@@ -257,6 +271,7 @@ snapshot({
 
 function clear() {
 	requestId++;
+	closing = false;
 	phase = "idle";
 	focusOn(".ask");
 	result = null;

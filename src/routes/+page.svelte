@@ -343,12 +343,12 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 	])}</` + `script>`}
 </svelte:head>
 
-<main class:answered={phase === "answered" || phase === "error"}>
+<main class={{ answered: phase === "answered" || phase === "error" }}>
 	<!-- The cold load is exactly one viewport: wordmark, rule, one CTA.
 	     AboutRoads sits below it, inside <main> so the main landmark still
 	     contains the page's prose. -->
 	<div class="screen">
-		<header class="masthead" class:minimised>
+		<header class={["masthead", { minimised }]}>
 			{#if phase !== "idle"}
 				<button class="home" type="button" onclick={reset} aria-label="Is this a Roman road? Ask another question">
 					<Wordmark minimised />

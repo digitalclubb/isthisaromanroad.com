@@ -3,7 +3,7 @@ type Props = { minimised?: boolean };
 let { minimised = false }: Props = $props();
 </script>
 
-<h1 class="wordmark" class:minimised>Is this a Roman road?</h1>
+<h1 class={["wordmark", { minimised }]}>Is this a Roman road?</h1>
 
 <style>
 	/* font-size animation is layout-affecting, but one-shot per phase change.

@@ -282,7 +282,9 @@ export class RoadIndex {
 }
 
 export async function loadRoadIndex(
-	fetchFn: CellFetch = fetch as unknown as CellFetch,
+	// Wrapped because RoadIndex calls it as a method, and the browser's own
+	// fetch throws "Illegal invocation" when called on anything but window.
+	fetchFn: CellFetch = (url) => fetch(url),
 	baseUrl = "/roads",
 ): Promise<RoadIndex> {
 	const res = await fetchFn(`${baseUrl}/manifest.json`);

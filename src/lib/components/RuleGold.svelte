@@ -8,8 +8,7 @@ let { width = 48, animated = false, delay = 350 }: Props = $props();
 </script>
 
 <span
-	class="rule"
-	class:animated
+	class={["rule", { animated }]}
 	style="--w: {width}px; --d: {delay}ms"
 	aria-hidden="true"
 ></span>

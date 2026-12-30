@@ -346,8 +346,7 @@ function bboxOfSegments(
 {/if}
 <div
 	bind:this={container}
-	class="map"
-	class:hidden={failed}
+	class={["map", { hidden: failed }]}
 	role="group"
 	aria-label={pointOnRoad ? "Map of the nearest Roman road" : "Map of the surveyed Roman line"}
 ></div>

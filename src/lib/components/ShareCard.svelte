@@ -193,9 +193,9 @@ function projectPoint(
 			<span class="eyebrow">VIA ROMANA</span>
 		</div>
 
-		<p class="word">{word}</p>
+		<p class={["word", { long: word.length > 8 }]}>{word}</p>
 		<div class="rule-big"></div>
-		<p class="sub">
+		<p class={["sub", { long: (name?.length ?? 0) > 30 }]}>
 			{subPrefix}
 			<em class="roman">{name ?? "an unnamed Roman road"}</em>{#if showsDistance}, {dist} {dir}.{:else}.{/if}
 		</p>
@@ -263,7 +263,7 @@ function projectPoint(
 		display: grid;
 		grid-template-columns: 1fr 480px;
 		grid-template-rows: auto 1fr auto;
-		gap: 24px 60px;
+		gap: 14px 60px;
 		align-items: start;
 	}
 	.eyebrow {
@@ -284,6 +284,12 @@ function projectPoint(
 		margin: 0;
 		align-self: end;
 	}
+	/* "Probably not." and "Out of reach." must stay on one line, or the
+	   sentence below pushes the site address off the card. */
+	.word.long {
+		font-size: 92px;
+		white-space: nowrap;
+	}
 	.rule-big {
 		grid-column: 1;
 		width: 80px;
@@ -297,9 +303,12 @@ function projectPoint(
 		font-style: italic;
 		font-size: 34px;
 		line-height: 1.35;
-		max-width: 18ch;
 		color: var(--p-ink-soft);
 		margin: 0;
+	}
+	/* The longest names run to 57 letters. */
+	.sub.long {
+		font-size: 27px;
 	}
 	.roman {
 		font-style: italic;

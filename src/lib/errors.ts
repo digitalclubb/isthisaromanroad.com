@@ -8,5 +8,5 @@ export class UserFacingError extends Error {}
 export function errorMessage(e: unknown): string {
 	return e instanceof UserFacingError
 		? e.message
-		: "The road data couldn't be reached. Check your signal and ask again.";
+		: "The road data couldn’t be reached. Check your signal and ask again.";
 }

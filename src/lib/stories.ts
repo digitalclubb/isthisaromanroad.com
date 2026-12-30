@@ -60,10 +60,10 @@ export const STORIES: Story[] = [
 		match: ["Watling Street"],
 		route: "Richborough to Wroxeter",
 		summary:
-			"Map of Watling Street, the Roman road from Richborough through London to Wroxeter. Where the A2 and A5 still follow it and the road Boudica's army marched down.",
+			"Map of Watling Street, the Roman road from Richborough through London to Wroxeter. Where the A2 and A5 still follow it and the road Boudica’s army marched down.",
 		from: "Rutupiae",
 		to: "Viroconium",
-		body: "Watling Street ran from <em>Rutupiae</em> on the Kent coast to <em>Viroconium</em> in Shropshire, crossing Britain at its widest reach. It came ashore at Richborough and headed north-west through Canterbury and Rochester into <em>Londinium</em>, then on past <em>Verulamium</em> towards Wroxeter. Boudica's army marched south along it in AD 60 to burn <em>Londinium</em> and <em>Verulamium</em>. Her revolt ended the following year, probably somewhere on the same road, against the governor Suetonius Paulinus. The line survives almost intact today: the A2 traces it from Dover to London, the A5 from London to Shrewsbury runs along the original surveying within a few metres in many places.",
+		body: "Watling Street ran from <em>Rutupiae</em> on the Kent coast to <em>Viroconium</em> in Shropshire, crossing Britain at its widest reach. It came ashore at Richborough and headed north-west through Canterbury and Rochester into <em>Londinium</em>, then on past <em>Verulamium</em> towards Wroxeter. Boudica’s army marched south along it in AD 60 to burn <em>Londinium</em> and <em>Verulamium</em>. Her revolt ended the following year, probably somewhere on the same road, against the governor Suetonius Paulinus. The line survives almost intact today: the A2 traces it from Dover to London, the A5 from London to Shrewsbury runs along the original surveying within a few metres in many places.",
 	},
 	{
 		key: "ermine-street",
@@ -74,7 +74,7 @@ export const STORIES: Story[] = [
 			"Map of Ermine Street, the Roman road from London to Lincoln and York. Where the A1 and A15 still follow its line and where they part from it.",
 		from: "Londinium",
 		to: "Eboracum",
-		body: "Ermine Street ran north from <em>Londinium</em> to <em>Eboracum</em> at York, the spine of Roman Britain. From Bishopsgate it cut up through Hertfordshire, crossed the Great Ouse at <em>Durovigutum</em> at modern Godmanchester then drove straight on into <em>Lindum</em> at Lincoln. North of the Humber it picked up the road to York, the legionary fortress that became the capital of Britannia Inferior after the province was divided in the third century. The Old North Road of the Saxon period followed almost the same line, as does much of today's A1. Crossing the Humber required a ferry; the bridge would not come for another nineteen centuries.",
+		body: "Ermine Street ran north from <em>Londinium</em> to <em>Eboracum</em> at York, the spine of Roman Britain. From Bishopsgate it cut up through Hertfordshire, crossed the Great Ouse at <em>Durovigutum</em> at modern Godmanchester then drove straight on into <em>Lindum</em> at Lincoln. North of the Humber it picked up the road to York, the legionary fortress that became the capital of Britannia Inferior after the province was divided in the third century. The Old North Road of the Saxon period followed almost the same line, as does much of today’s A1. Crossing the Humber required a ferry; the bridge would not come for another nineteen centuries.",
 	},
 	{
 		key: "fosse-way",
@@ -85,7 +85,7 @@ export const STORIES: Story[] = [
 			"Map of the Fosse Way from Exeter to Lincoln, nearly 400 km of near-straight Roman road. Its route, the frontier it marked and the lanes that follow it.",
 		from: "Isca Dumnoniorum",
 		to: "Lindum",
-		body: "The Fosse Way ran from <em>Isca Dumnoniorum</em> at Exeter to <em>Lindum</em> at Lincoln, near-straight for nearly four hundred kilometres. It marked the western frontier of Roman Britain in the years immediately after the invasion of AD 43, before later governors pushed the line forward into Wales and the Pennines. The name comes from the Latin <em>fossa</em>, meaning ditch: a defensive earthwork once ran beside it. Today the road survives as a chain of country lanes across Somerset, Wiltshire and the East Midlands, kinked occasionally by enclosure but never far from the line a surveyor's <em>groma</em> laid down two thousand years ago.",
+		body: "The Fosse Way ran from <em>Isca Dumnoniorum</em> at Exeter to <em>Lindum</em> at Lincoln, near-straight for nearly four hundred kilometres. It marked the western frontier of Roman Britain in the years immediately after the invasion of AD 43, before later governors pushed the line forward into Wales and the Pennines. The name comes from the Latin <em>fossa</em>, meaning ditch: a defensive earthwork once ran beside it. Today the road survives as a chain of country lanes across Somerset, Wiltshire and the East Midlands, kinked occasionally by enclosure but never far from the line a surveyor’s <em>groma</em> laid down two thousand years ago.",
 	},
 	{
 		key: "stane-street",
@@ -96,7 +96,7 @@ export const STORIES: Story[] = [
 			"Map of Stane Street, the Roman road from London to Chichester via Dorking and Box Hill. Where the A29 follows it and where to walk the line today.",
 		from: "Londinium",
 		to: "Noviomagus Reginorum",
-		body: "Stane Street ran from <em>Londinium</em> to <em>Noviomagus Reginorum</em> at Chichester, the most direct line between London and the south coast. It crossed the Mole at Dorking and climbed the chalk of the North Downs near Box Hill, dropped through the Sussex Weald then ran out into the civitas capital of the Regni near the south coast. The surveying is among the boldest in Britain: the road's first stretch from London points almost exactly at the centre of Chichester, ninety kilometres away. The modern A29 follows long sections of it through Sussex. The remainder is footpath and bridleway, easier to walk than to drive.",
+		body: "Stane Street ran from <em>Londinium</em> to <em>Noviomagus Reginorum</em> at Chichester, the most direct line between London and the south coast. It crossed the Mole at Dorking and climbed the chalk of the North Downs near Box Hill, dropped through the Sussex Weald then ran out into the civitas capital of the Regni near the south coast. The surveying is among the boldest in Britain: the road’s first stretch from London points almost exactly at the centre of Chichester, ninety kilometres away. The modern A29 follows long sections of it through Sussex. The remainder is footpath and bridleway, easier to walk than to drive.",
 	},
 	{
 		key: "akeman-street",
@@ -115,10 +115,10 @@ export const STORIES: Story[] = [
 		match: ["Dere Street"],
 		route: "York to Scotland",
 		summary:
-			"Map of Dere Street, the Roman road from York over Hadrian's Wall into Scotland. Where the A1(M) and A68 still run on its line and what survives.",
+			"Map of Dere Street, the Roman road from York over Hadrian’s Wall into Scotland. Where the A1(M) and A68 still run on its line and what survives.",
 		from: "Eboracum",
 		to: "Inveresk",
-		body: "Dere Street ran north from <em>Eboracum</em> at York to the Antonine Wall, the supply line for the Roman frontier in northern Britain. It crossed the Tees, the Tyne and the Tweed; it served Corbridge (the Roman supply base south of Hadrian's Wall) and it pushed on into what is now Scotland as far as Inveresk near Edinburgh. The Antonine Wall held for barely twenty years; after that Dere Street became the road to Hadrian's Wall and stayed in heavy use for another two centuries. The A1(M) south of the Tees and the A68 north of Corbridge both run on parts of it.",
+		body: "Dere Street ran north from <em>Eboracum</em> at York to the Antonine Wall, the supply line for the Roman frontier in northern Britain. It crossed the Tees, the Tyne and the Tweed; it served Corbridge (the Roman supply base south of Hadrian’s Wall) and it pushed on into what is now Scotland as far as Inveresk near Edinburgh. The Antonine Wall held for barely twenty years; after that Dere Street became the road to Hadrian’s Wall and stayed in heavy use for another two centuries. The A1(M) south of the Tees and the A68 north of Corbridge both run on parts of it.",
 	},
 	{
 		key: "peddars-way",
@@ -129,7 +129,7 @@ export const STORIES: Story[] = [
 			"Map of Peddars Way, the Roman road across Norfolk to the coast at Holme-next-the-Sea. Its history and the best preserved stretches to walk today.",
 		from: "South-west Norfolk",
 		to: "Holme-next-the-Sea",
-		body: "Peddars Way ran from a junction with the Icknield Way in south-west Norfolk to the Norfolk coast at Holme-next-the-Sea. It was built in the years after Boudica's revolt, probably as a military road to keep watch on the Iceni who had risen against Rome and lost. The name first appears on a map of 1587 as the pedlars' way. It is a long-distance footpath of north Norfolk, sandy underfoot and almost flat for the full forty miles. Today it is one of the best preserved Roman roads in Britain to walk, mostly because almost no modern road has ever wanted to follow it.",
+		body: "Peddars Way ran from a junction with the Icknield Way in south-west Norfolk to the Norfolk coast at Holme-next-the-Sea. It was built in the years after Boudica’s revolt, probably as a military road to keep watch on the Iceni who had risen against Rome and lost. The name first appears on a map of 1587 as the pedlars’ way. It is a long-distance footpath of north Norfolk, sandy underfoot and almost flat for the full forty miles. Today it is one of the best preserved Roman roads in Britain to walk, mostly because almost no modern road has ever wanted to follow it.",
 	},
 	{
 		key: "via-devana",
@@ -159,10 +159,10 @@ export const STORIES: Story[] = [
 		match: ["Stanegate", "Lugduvalium-Magnis", "Magnis-Coriosopitum"],
 		route: "Corbridge to Carlisle",
 		summary:
-			"Map of the Stanegate, the Roman frontier road from Corbridge to Carlisle before Hadrian's Wall. Its forts, Vindolanda and where the A69 follows it.",
+			"Map of the Stanegate, the Roman frontier road from Corbridge to Carlisle before Hadrian’s Wall. Its forts, Vindolanda and where the A69 follows it.",
 		from: "Coria",
 		to: "Luguvalium",
-		body: "Stanegate ran east-west across the narrow neck of northern Britain between <em>Coria</em> at Corbridge and <em>Luguvalium</em> at Carlisle, on the line where Hadrian would later build his wall. It was laid out in the early second century under Trajan, on the line of earlier Flavian forts at Vindolanda and Corbridge. For a generation it was the frontier road of Roman Britain before there was a frontier: a string of forts along its length kept watch on what lay north. When the wall went up around AD 122, Stanegate dropped a little south of the new line and continued as a supply road to the wall's garrisons. The modern A69 partly follows it.",
+		body: "Stanegate ran east-west across the narrow neck of northern Britain between <em>Coria</em> at Corbridge and <em>Luguvalium</em> at Carlisle, on the line where Hadrian would later build his wall. It was laid out in the early second century under Trajan, on the line of earlier Flavian forts at Vindolanda and Corbridge. For a generation it was the frontier road of Roman Britain before there was a frontier: a string of forts along its length kept watch on what lay north. When the wall went up around AD 122, Stanegate dropped a little south of the new line and continued as a supply road to the wall’s garrisons. The modern A69 partly follows it.",
 	},
 	{
 		key: "king-street",
@@ -184,18 +184,18 @@ export const STORIES: Story[] = [
 			"Map of the Pye Road, the Roman road from Colchester to Caistor St Edmund near Norwich and the stretches the A140 still follows through Suffolk.",
 		from: "Camulodunum",
 		to: "Venta Icenorum",
-		body: "Pye Road ran north from <em>Camulodunum</em> at Colchester to <em>Venta Icenorum</em> at Caistor St Edmund, binding the veterans' colony at Colchester to the Iceni capital in Norfolk. It crossed the Stour, the Waveney and the Tas, dropping in and out of the river valleys of east Suffolk. After the fall of Rome it remained the main road through East Anglia. Today the A140 follows almost the same line from Ipswich to Norwich. The medieval name is of disputed origin; most readings derive it from Old English <em>pie</em> for magpie, though why a road should take the bird's name is anyone's guess.",
+		body: "Pye Road ran north from <em>Camulodunum</em> at Colchester to <em>Venta Icenorum</em> at Caistor St Edmund, binding the veterans’ colony at Colchester to the Iceni capital in Norfolk. It crossed the Stour, the Waveney and the Tas, dropping in and out of the river valleys of east Suffolk. After the fall of Rome it remained the main road through East Anglia. Today the A140 follows almost the same line from Ipswich to Norwich. The medieval name is of disputed origin; most readings derive it from Old English <em>pie</em> for magpie, though why a road should take the bird’s name is anyone’s guess.",
 	},
 	{
 		key: "devils-highway",
-		name: "The Devil's Highway",
+		name: "The Devil’s Highway",
 		match: ["Devil's Highway", "Devils Highway", "Londinium-Calleva"],
 		route: "London to Silchester",
 		summary:
-			"Map of the Devil's Highway, the Roman road from London to Silchester via Staines. How it got the name and where to walk it at Crowthorne.",
+			"Map of the Devil’s Highway, the Roman road from London to Silchester via Staines. How it got the name and where to walk it at Crowthorne.",
 		from: "Londinium",
 		to: "Calleva Atrebatum",
-		body: "The Devil's Highway ran west from <em>Londinium</em> to <em>Calleva Atrebatum</em> at Silchester, crossing the Thames at <em>Pontes</em> near Staines. It cut a fast line through the heathland of the Berkshire downs, the shortest road from London to the great inland town at Silchester. The name appeared in medieval surveys, long after the road had fallen out of use: country people who could not believe so straight a road could be human work attributed it to the devil. Today most of it lies under modern roads or under farmland, but a clear stretch survives across Crowthorne and Wokingham as a footpath through the pines.",
+		body: "The Devil’s Highway ran west from <em>Londinium</em> to <em>Calleva Atrebatum</em> at Silchester, crossing the Thames at <em>Pontes</em> near Staines. It cut a fast line through the heathland of the Berkshire downs, the shortest road from London to the great inland town at Silchester. The name appeared in medieval surveys, long after the road had fallen out of use: country people who could not believe so straight a road could be human work attributed it to the devil. Today most of it lies under modern roads or under farmland, but a clear stretch survives across Crowthorne and Wokingham as a footpath through the pines.",
 	},
 	{
 		key: "ackling-dyke",
@@ -217,7 +217,7 @@ export const STORIES: Story[] = [
 			"Map of Stone Street, the Roman road from Canterbury to Lympne. One of the straightest in Britain and still followed almost exactly by the B2068.",
 		from: "Durovernum Cantiacorum",
 		to: "Portus Lemanis",
-		body: "Stone Street ran south from <em>Durovernum Cantiacorum</em> at Canterbury to <em>Portus Lemanis</em> at Lympne on the Kent coast, joining the chief town of the Cantii to one of the Saxon Shore forts that watched the Channel. It is among the straightest of all British Roman roads, holding its line for twenty kilometres across the chalk of the North Downs. The B2068 still follows it almost exactly. Cleared of trees and waiting for the eye, the road's surveying is plain: stand at one end and you can see the other. The name is medieval, simply Stone Street for the road's metalled surface in a country of green lanes.",
+		body: "Stone Street ran south from <em>Durovernum Cantiacorum</em> at Canterbury to <em>Portus Lemanis</em> at Lympne on the Kent coast, joining the chief town of the Cantii to one of the Saxon Shore forts that watched the Channel. It is among the straightest of all British Roman roads, holding its line for twenty kilometres across the chalk of the North Downs. The B2068 still follows it almost exactly. Cleared of trees and waiting for the eye, the road’s surveying is plain: stand at one end and you can see the other. The name is medieval, simply Stone Street for the road’s metalled surface in a country of green lanes.",
 	},
 	{
 		key: "ryknild-street",
@@ -243,21 +243,21 @@ export const STORIES: Story[] = [
 		match: ["Maiden Way", "Magnis-Bravoniacum"],
 		route: "Kirkby Thore to Carvoran",
 		summary:
-			"Map of the Maiden Way, the Roman road over the Pennines from Kirkby Thore to Carvoran on Hadrian's Wall. Its history and where to walk it.",
+			"Map of the Maiden Way, the Roman road over the Pennines from Kirkby Thore to Carvoran on Hadrian’s Wall. Its history and where to walk it.",
 		from: "Bravoniacum",
 		to: "Magnis",
-		body: "Maiden Way ran north from <em>Bravoniacum</em> at Kirkby Thore through the Pennine moorland to the fort at <em>Magnis</em> at Carvoran on the line of Hadrian's Wall. It is the most desolate of the great British Roman roads, climbing across exposed fell country at over four hundred metres for much of its length. The name comes from the Old English <em>mægden</em>, maiden in the older sense of unspoilt or never taken, as with Maiden Castle further south. The road served the lead mines of Alston Moor as well as the wall garrisons. Sections survive as bridleway through some of the emptiest country in England, particularly across the moor above Kirkland where the road is plain as a pale ribbon in the heather.",
+		body: "Maiden Way ran north from <em>Bravoniacum</em> at Kirkby Thore through the Pennine moorland to the fort at <em>Magnis</em> at Carvoran on the line of Hadrian’s Wall. It is the most desolate of the great British Roman roads, climbing across exposed fell country at over four hundred metres for much of its length. The name comes from the Old English <em>mægden</em>, maiden in the older sense of unspoilt or never taken, as with Maiden Castle further south. The road served the lead mines of Alston Moor as well as the wall garrisons. Sections survive as bridleway through some of the emptiest country in England, particularly across the moor above Kirkland where the road is plain as a pale ribbon in the heather.",
 	},
 	{
 		key: "devils-causeway",
-		name: "The Devil's Causeway",
+		name: "The Devil’s Causeway",
 		match: ["Devil's Causeway", "Devils Causeway", "Onnum-Tweedmouth"],
-		route: "Hadrian's Wall to Berwick",
+		route: "Hadrian’s Wall to Berwick",
 		summary:
-			"Map of the Devil's Causeway, the Roman road from Dere Street at Hadrian's Wall to Berwick. Its line across Northumberland and where to walk it.",
+			"Map of the Devil’s Causeway, the Roman road from Dere Street at Hadrian’s Wall to Berwick. Its line across Northumberland and where to walk it.",
 		from: "The Portgate",
 		to: "Berwick",
-		body: "The Devil's Causeway branched off Dere Street at the Portgate north of Corbridge and ran north-east to the mouth of the Tweed at Berwick. It was one of the Roman roads built deep into northern Britain after the conquest of the lowlands, probably serving the network of forts that watched the north-east coast. Long stretches survive as 'Roman Road' on Ordnance Survey maps, a straight line of footpath and farm track across the open Northumberland uplands. The name is medieval and predictable: a road too straight to be the work of men. The A697 touches and briefly follows its line; for the rest you walk.",
+		body: "The Devil’s Causeway branched off Dere Street at the Portgate north of Corbridge and ran north-east to the mouth of the Tweed at Berwick. It was one of the Roman roads built deep into northern Britain after the conquest of the lowlands, probably serving the network of forts that watched the north-east coast. Long stretches survive as 'Roman Road' on Ordnance Survey maps, a straight line of footpath and farm track across the open Northumberland uplands. The name is medieval and predictable: a road too straight to be the work of men. The A697 touches and briefly follows its line; for the rest you walk.",
 	},
 	{
 		// "High Street" is a generic enough name that the match has to be
@@ -288,10 +288,10 @@ export const STORIES: Story[] = [
 		key: "military-way",
 		name: "The Military Way",
 		match: ["Military Way", "Luguvalium-Pons Aeli"],
-		route: "Hadrian's Wall",
+		route: "Hadrian’s Wall",
 		summary:
-			"Map of the Military Way, the Roman supply road behind Hadrian's Wall linking its forts and milecastles, and where to walk it today.",
-		body: "The Military Way was the Roman supply road that ran along a frontier wall behind the line itself, linking the forts, milecastles and turrets along its length. Two Roman walls in Britain had one: a longer route behind Hadrian's Wall in Cumbria and Northumberland with a shorter twin behind the Antonine Wall across the central belt of Scotland. The road stayed in use through the centuries of Roman occupation in the north. It is still walkable in many places as a slightly raised line of grass and stone: an unspectacular thing on its own but the backbone of the most remote frontier the empire ever held.",
+			"Map of the Military Way, the Roman supply road behind Hadrian’s Wall linking its forts and milecastles, and where to walk it today.",
+		body: "The Military Way was the Roman supply road that ran along a frontier wall behind the line itself, linking the forts, milecastles and turrets along its length. Two Roman walls in Britain had one: a longer route behind Hadrian’s Wall in Cumbria and Northumberland with a shorter twin behind the Antonine Wall across the central belt of Scotland. The road stayed in use through the centuries of Roman occupation in the north. It is still walkable in many places as a slightly raised line of grass and stone: an unspectacular thing on its own but the backbone of the most remote frontier the empire ever held.",
 	},
 	{
 		key: "stainmore-pass",
@@ -312,11 +312,11 @@ export const STORIES: Story[] = [
 		match: ["Via Appia"],
 		route: "Rome to Brindisi",
 		summary:
-			"Map of the Via Appia, the queen of Roman roads, from Rome to Brindisi. Where Italy's SS7 still follows it and where to walk its original paving.",
+			"Map of the Via Appia, the queen of Roman roads, from Rome to Brindisi. Where Italy’s SS7 still follows it and where to walk its original paving.",
 		countries: ["italy"],
 		from: "Roma",
 		to: "Brundisium",
-		body: "The <em>Via Appia</em> ran from <em>Roma</em> to <em>Brundisium</em> on the Adriatic, the harbour for Greece and the East. The censor Appius Claudius Caecus began it in 312 BC as a military road to <em>Capua</em>; it was later pushed on through <em>Beneventum</em>, <em>Venusia</em> and <em>Tarentum</em> to Brindisi. The poet Statius called it <em>regina viarum</em>, the queen of roads. In 71 BC, after the defeat of Spartacus, some six thousand captured rebels were crucified along the stretch between Rome and Capua. St Paul came up it as a prisoner, met by Christians at <em>Forum Appii</em> and <em>Tres Tabernae</em>. South of Rome its basalt paving survives for kilometres between rows of tombs. In 2024 UNESCO inscribed the road, with Trajan's later branch, as a World Heritage Site.",
+		body: "The <em>Via Appia</em> ran from <em>Roma</em> to <em>Brundisium</em> on the Adriatic, the harbour for Greece and the East. The censor Appius Claudius Caecus began it in 312 BC as a military road to <em>Capua</em>; it was later pushed on through <em>Beneventum</em>, <em>Venusia</em> and <em>Tarentum</em> to Brindisi. The poet Statius called it <em>regina viarum</em>, the queen of roads. In 71 BC, after the defeat of Spartacus, some six thousand captured rebels were crucified along the stretch between Rome and Capua. St Paul came up it as a prisoner, met by Christians at <em>Forum Appii</em> and <em>Tres Tabernae</em>. South of Rome its basalt paving survives for kilometres between rows of tombs. In 2024 UNESCO inscribed the road, with Trajan’s later branch, as a World Heritage Site.",
 	},
 	{
 		key: "via-egnatia",
@@ -324,7 +324,7 @@ export const STORIES: Story[] = [
 		match: ["Via Egnatia"],
 		route: "Durr\u00ebs to Istanbul",
 		summary:
-			"Map of the Via Egnatia, Rome's road from Durr\u00ebs to Istanbul across Albania, North Macedonia, Greece and Turkey. Where it ran and where to walk it today.",
+			"Map of the Via Egnatia, Rome’s road from Durr\u00ebs to Istanbul across Albania, North Macedonia, Greece and Turkey. Where it ran and where to walk it today.",
 		countries: ["greece", "albania", "north-macedonia", "turkey"],
 		from: "Dyrrhachium",
 		to: "Constantinopolis",
@@ -336,11 +336,11 @@ export const STORIES: Story[] = [
 		match: ["Via Domitia"],
 		route: "Alps to the Pyrenees",
 		summary:
-			"Map of the Via Domitia, Rome's first road in Gaul, from the Alps to the Pyrenees. Who built it, which modern roads follow it and where to walk on it.",
+			"Map of the Via Domitia, Rome’s first road in Gaul, from the Alps to the Pyrenees. Who built it, which modern roads follow it and where to walk on it.",
 		countries: ["france", "italy"],
 		from: "Segusio",
 		to: "Ad Pyrenaeum",
-		body: "The <em>Via Domitia</em> ran from the Alps to the Pyrenees, carrying Rome's road from Italy across southern Gaul to the edge of Spain. It came over the Col de Montgen\u00e8vre, followed the Durance south, crossed the Rh\u00f4ne and ran the length of the Languedoc plain through <em>Nemausus</em> and <em>Narbo Martius</em> to the pass above Le Perthus. It was the first Roman road built in Gaul. It takes its name from Gnaeus Domitius Ahenobarbus, who defeated the Allobroges and Arverni in 121 BC and laid the road out around 118 BC; Suetonius says he rode through the new province on an elephant. The route itself was far older. Greek tradition held that Heracles had walked it on his way back from Spain; traders had used the corridor for centuries before the legions came.",
+		body: "The <em>Via Domitia</em> ran from the Alps to the Pyrenees, carrying Rome’s road from Italy across southern Gaul to the edge of Spain. It came over the Col de Montgen\u00e8vre, followed the Durance south, crossed the Rh\u00f4ne and ran the length of the Languedoc plain through <em>Nemausus</em> and <em>Narbo Martius</em> to the pass above Le Perthus. It was the first Roman road built in Gaul. It takes its name from Gnaeus Domitius Ahenobarbus, who defeated the Allobroges and Arverni in 121 BC and laid the road out around 118 BC; Suetonius says he rode through the new province on an elephant. The route itself was far older. Greek tradition held that Heracles had walked it on his way back from Spain; traders had used the corridor for centuries before the legions came.",
 	},
 	{
 		key: "via-aurelia",
@@ -384,12 +384,12 @@ export const STORIES: Story[] = [
 		match: ["Via Traiana"],
 		route: "Benevento to Brindisi",
 		summary:
-			"Map of the Via Traiana, Trajan's road from Benevento to Brindisi across Puglia. Its route, which modern roads near it and where to see it.",
+			"Map of the Via Traiana, Trajan’s road from Benevento to Brindisi across Puglia. Its route, which modern roads near it and where to see it.",
 		countries: ["italy"],
 		bounds: [10, 35, 20, 45],
 		from: "Beneventum",
 		to: "Brundisium",
-		body: "The <em>Via Traiana</em> ran from <em>Beneventum</em> to <em>Brundisium</em>, an easier way to the Adriatic than the old <em>Via Appia</em> through Venosa and Taranto. Trajan built it around 109; his milestones record that he paid for it <em>pecunia sua</em>, from his own purse. It took over the line of an older mule track across the Apennines, came down into the Apulian plain at <em>Aecae</em>, now Troia, and ran on through <em>Herdoniae</em> and <em>Canusium</em> to the coast. The geographer Strabo had already reckoned that route a day quicker than the Appia; the saving lay in the gradients, since the distance was much the same. At Benevento the arch raised to Trajan carries a relief of the sacrifice that opened the road. Since 2024 it has shared the <em>Via Appia</em>'s UNESCO listing.",
+		body: "The <em>Via Traiana</em> ran from <em>Beneventum</em> to <em>Brundisium</em>, an easier way to the Adriatic than the old <em>Via Appia</em> through Venosa and Taranto. Trajan built it around 109; his milestones record that he paid for it <em>pecunia sua</em>, from his own purse. It took over the line of an older mule track across the Apennines, came down into the Apulian plain at <em>Aecae</em>, now Troia, and ran on through <em>Herdoniae</em> and <em>Canusium</em> to the coast. The geographer Strabo had already reckoned that route a day quicker than the Appia; the saving lay in the gradients, since the distance was much the same. At Benevento the arch raised to Trajan carries a relief of the sacrifice that opened the road. Since 2024 it has shared the <em>Via Appia</em>’s UNESCO listing.",
 	},
 	{
 		key: "via-belgica",
@@ -409,11 +409,11 @@ export const STORIES: Story[] = [
 		match: ["Via Nova Traiana"],
 		route: "Bosra to Aqaba",
 		summary:
-			"Map of the Via Nova Traiana, Trajan's road from Bosra to Aqaba by Amman, Kerak and Petra. How close the King's Highway runs to it and what survives.",
+			"Map of the Via Nova Traiana, Trajan’s road from Bosra to Aqaba by Amman, Kerak and Petra. How close the King’s Highway runs to it and what survives.",
 		countries: ["jordan", "syria"],
 		from: "Bostra",
 		to: "Aila",
-		body: "The <em>Via Nova Traiana</em> ran from <em>Bostra</em> in southern Syria to <em>Aila</em> on the Red Sea at Aqaba, the backbone of the new Roman province of Arabia. Trajan annexed the Nabataean kingdom in AD 106; his governor Gaius Claudius Severus set about joining its towns with a paved road. It ran south through <em>Philadelphia</em> at Amman and on to Madaba, crossed the canyons of the Wadi Mujib and the Wadi Hasa, passed through Petra and came down through the desert to the gulf. The milestones, the earliest probably of AD 111, say that Trajan opened and paved a new road <em>a finibus Syriae usque ad mare Rubrum</em>, from the borders of Syria to the Red Sea. For much of its length it followed the far older King's Highway.",
+		body: "The <em>Via Nova Traiana</em> ran from <em>Bostra</em> in southern Syria to <em>Aila</em> on the Red Sea at Aqaba, the backbone of the new Roman province of Arabia. Trajan annexed the Nabataean kingdom in AD 106; his governor Gaius Claudius Severus set about joining its towns with a paved road. It ran south through <em>Philadelphia</em> at Amman and on to Madaba, crossed the canyons of the Wadi Mujib and the Wadi Hasa, passed through Petra and came down through the desert to the gulf. The milestones, the earliest probably of AD 111, say that Trajan opened and paved a new road <em>a finibus Syriae usque ad mare Rubrum</em>, from the borders of Syria to the Red Sea. For much of its length it followed the far older King’s Highway.",
 	},
 	{
 		key: "via-sebaste",

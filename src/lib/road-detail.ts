@@ -29,9 +29,9 @@ export type RoadDetail = {
 export const ROAD_DETAIL: Record<string, RoadDetail> = {
 	"watling-street": {
 		route:
-			"<p>The road began at <em>Rutupiae</em>, the invasion beachhead at Richborough, where a great four-way triumphal arch once marked the formal entrance to the province. From there it ran west to <em>Durovernum Cantiacorum</em> at Canterbury, then north-west through <em>Durobrivae</em> at Rochester, crossing the Medway, then on over Shooter's Hill into <em>Londinium</em>.</p><p>North of the Thames it resumed as the great diagonal of the province. It passed <em>Verulamium</em> at St Albans, <em>Durocobrivis</em> at Dunstable, <em>Lactodorum</em> at Towcester and reached <em>Venonis</em> at High Cross in Leicestershire, where it crossed the Fosse Way at a near-perfect right angle. Beyond that it ran through <em>Letocetum</em> at Wall in Staffordshire and finished at <em>Viroconium Cornoviorum</em> at Wroxeter, for a time the fourth largest town in Roman Britain.</p>",
+			"<p>The road began at <em>Rutupiae</em>, the invasion beachhead at Richborough, where a great four-way triumphal arch once marked the formal entrance to the province. From there it ran west to <em>Durovernum Cantiacorum</em> at Canterbury, then north-west through <em>Durobrivae</em> at Rochester, crossing the Medway, then on over Shooter’s Hill into <em>Londinium</em>.</p><p>North of the Thames it resumed as the great diagonal of the province. It passed <em>Verulamium</em> at St Albans, <em>Durocobrivis</em> at Dunstable, <em>Lactodorum</em> at Towcester and reached <em>Venonis</em> at High Cross in Leicestershire, where it crossed the Fosse Way at a near-perfect right angle. Beyond that it ran through <em>Letocetum</em> at Wall in Staffordshire and finished at <em>Viroconium Cornoviorum</em> at Wroxeter, for a time the fourth largest town in Roman Britain.</p>",
 		modern:
-			"<p>Watling Street is the most completely surviving of all Britain's Roman roads. The A2 carries its line from Dover through Canterbury to London. In the capital the road is still legible in the street plan: Edgware Road running north-west from Marble Arch is Watling Street, and the name persists on signposts in Bexleyheath and Radlett.</p><p>North-west of London the A5 follows the Roman surveying so closely that for long stretches the modern carriageway sits within a few metres of the original line. The M1 was built to relieve it, not to replace it. Where the A5 runs dead straight for miles across Northamptonshire and Warwickshire, that is Roman work.</p>",
+			"<p>Watling Street is the most completely surviving of all Britain’s Roman roads. The A2 carries its line from Dover through Canterbury to London. In the capital the road is still legible in the street plan: Edgware Road running north-west from Marble Arch is Watling Street, and the name persists on signposts in Bexleyheath and Radlett.</p><p>North-west of London the A5 follows the Roman surveying so closely that for long stretches the modern carriageway sits within a few metres of the original line. The M1 was built to relieve it, not to replace it. Where the A5 runs dead straight for miles across Northamptonshire and Warwickshire, that is Roman work.</p>",
 		seeing:
 			"<p><em>Letocetum</em> at Wall, near Lichfield, is the best single stop: National Trust land in English Heritage guardianship, with the excavated remains of a Roman bath house and mansio sitting directly on the road. <em>Verulamium</em> park at St Albans has the town walls and a mosaic and hypocaust in situ; the Roman theatre, the only one visible in Britain, is just outside the park on the Gorhambury Estate and charges separately.</p><p>For the road itself, the stretch of the A5 between Towcester and High Cross is the classic drive. At High Cross a battered eighteenth-century monument marks the crossing with the Fosse Way, traditionally called the centre of Roman Britain.</p>",
 		faq: [
@@ -83,7 +83,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 		modern:
 			"<p>No single modern road carries the whole Fosse Way, which is part of its charm. The A37 and A367 follow it in Somerset, the A429 through the Cotswolds between Cirencester and Moreton-in-Marsh, and the A46 north of Leicester towards Newark and Lincoln.</p><p>Between those stretches the road survives as unclassified lanes, farm tracks and field boundaries. The A429 is the section most drivers notice: it runs straight and fast across the Cotswold plateau in a way that no medieval road ever does.</p>",
 		seeing:
-			"<p>The Cotswold stretch of the A429 is the easiest place to appreciate it from a car. For walking, the section across the fields near Radstock in Somerset preserves a clear <em>agger</em>, the raised embankment on which the road was built.</p><p><em>Corinium</em> at Cirencester has the Corinium Museum, whose mosaic collection is among the best in Britain, and the town's street grid still reflects the Roman one.</p>",
+			"<p>The Cotswold stretch of the A429 is the easiest place to appreciate it from a car. For walking, the section across the fields near Radstock in Somerset preserves a clear <em>agger</em>, the raised embankment on which the road was built.</p><p><em>Corinium</em> at Cirencester has the Corinium Museum, whose mosaic collection is among the best in Britain, and the town’s street grid still reflects the Roman one.</p>",
 		faq: [
 			{
 				q: "Is the A46 the Fosse Way?",
@@ -144,7 +144,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 
 	"dere-street": {
 		route:
-			"<p>Dere Street ran north from <em>Eboracum</em> at York, the legionary fortress and later capital of Britannia Inferior. It passed <em>Isurium Brigantum</em> at Aldborough and <em>Cataractonium</em> at Catterick, crossed the Tees and reached <em>Vinovia</em> at Binchester.</p><p>It continued north to <em>Coria</em> at Corbridge, the great supply base on the Tyne just south of Hadrian's Wall, and crossed the wall itself at the Portgate. Beyond the frontier it pushed on through Redesdale and over the Cheviots at Chew Green, then ran through the Scottish borders past Trimontium at Newstead to reach Inveresk on the Firth of Forth.</p>",
+			"<p>Dere Street ran north from <em>Eboracum</em> at York, the legionary fortress and later capital of Britannia Inferior. It passed <em>Isurium Brigantum</em> at Aldborough and <em>Cataractonium</em> at Catterick, crossed the Tees and reached <em>Vinovia</em> at Binchester.</p><p>It continued north to <em>Coria</em> at Corbridge, the great supply base on the Tyne just south of Hadrian’s Wall, and crossed the wall itself at the Portgate. Beyond the frontier it pushed on through Redesdale and over the Cheviots at Chew Green, then ran through the Scottish borders past Trimontium at Newstead to reach Inveresk on the Firth of Forth.</p>",
 		modern:
 			"<p>The A1 follows the line closely between York and Scotch Corner. North of Corbridge the A68 takes up the route across Northumberland and into Scotland, and its long straight climbs and sudden crests are a direct consequence of Roman surveying that took hills head on rather than contouring around them.</p>",
 		seeing:
@@ -156,7 +156,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 			},
 			{
 				q: "How far north did Dere Street go?",
-				a: "As far as Inveresk near Edinburgh, and it served the Antonine Wall during the twenty-odd years that frontier was held. After the Romans fell back to Hadrian's Wall it remained the main road to the northern frontier.",
+				a: "As far as Inveresk near Edinburgh, and it served the Antonine Wall during the twenty-odd years that frontier was held. After the Romans fell back to Hadrian’s Wall it remained the main road to the northern frontier.",
 			},
 		],
 	},
@@ -175,18 +175,18 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 			},
 			{
 				q: "Why was Peddars Way built?",
-				a: "The usual reading is that Rome built it to control the Iceni after Boudica's revolt was crushed in AD 61: it drives straight through their heartland, which is how an army secures hostile territory rather than how a trade route follows demand. Parts of the line may follow an older trackway the Romans remade rather than laid out from nothing.",
+				a: "The usual reading is that Rome built it to control the Iceni after Boudica’s revolt was crushed in AD 61: it drives straight through their heartland, which is how an army secures hostile territory rather than how a trade route follows demand. Parts of the line may follow an older trackway the Romans remade rather than laid out from nothing.",
 			},
 		],
 	},
 
 	"via-devana": {
 		route:
-			"<p>The route as proposed runs diagonally across England from <em>Camulodunum</em> at Colchester through Cambridge and Godmanchester, then north-west through the Midlands to <em>Deva Victrix</em> at Chester.</p><p>Real Roman road certainly exists along parts of that line. The stretch from Colchester towards Cambridge is well attested, and the section from Cambridge to Godmanchester is clear on the ground. Beyond Godmanchester the evidence thins, and the western half was for a long time omitted from some historians' maps for that reason, though most now accept the route.</p>",
+			"<p>The route as proposed runs diagonally across England from <em>Camulodunum</em> at Colchester through Cambridge and Godmanchester, then north-west through the Midlands to <em>Deva Victrix</em> at Chester.</p><p>Real Roman road certainly exists along parts of that line. The stretch from Colchester towards Cambridge is well attested, and the section from Cambridge to Godmanchester is clear on the ground. Beyond Godmanchester the evidence thins, and the western half was for a long time omitted from some historians’ maps for that reason, though most now accept the route.</p>",
 		modern:
 			"<p>The A1307 between Cambridge and Haverhill follows parts of the eastern section. The A604 is sometimes cited for this road, but that number was retired in the 1990s and split between the A14 and the A1307.</p>",
 		seeing:
-			"<p>The Gog Magog hills south-east of Cambridge carry a clear stretch as a chalk track with wide views. <em>Durovigutum</em> at Godmanchester has a well-understood Roman town plan and the road's junction with Ermine Street.</p>",
+			"<p>The Gog Magog hills south-east of Cambridge carry a clear stretch as a chalk track with wide views. <em>Durovigutum</em> at Godmanchester has a well-understood Roman town plan and the road’s junction with Ermine Street.</p>",
 		faq: [
 			{
 				q: "Did the Via Devana really exist?",
@@ -209,7 +209,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 		faq: [
 			{
 				q: "Who was Sarn Helen named after?",
-				a: "Tradition names Elen Luyddog, Helen of the Hosts, the British wife of the usurper Magnus Maximus in the late fourth century, who was said to have ordered roads built to move her husband's armies. The story is medieval rather than Roman. Some scholars instead derive the name from the Welsh halen, meaning salt, or from y lleng, the legion.",
+				a: "Tradition names Elen Luyddog, Helen of the Hosts, the British wife of the usurper Magnus Maximus in the late fourth century, who was said to have ordered roads built to move her husband’s armies. The story is medieval rather than Roman. Some scholars instead derive the name from the Welsh halen, meaning salt, or from y lleng, the legion.",
 			},
 			{
 				q: "Can you walk Sarn Helen?",
@@ -220,15 +220,15 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 
 	stanegate: {
 		route:
-			"<p>From Corbridge on the Tyne to Carlisle on the Eden it followed the natural corridor of the Tyne and Irthing valleys rather than the ridge line that Hadrian's Wall would later take.</p><p>Forts were built along it under the Flavian emperors and then more densely under Trajan: Vindolanda, Nether Denton, Carvoran and others. For roughly a generation, from about AD 105 until the wall was begun around AD 122, this string of forts along a road was the northern frontier of the Roman empire in Britain.</p>",
+			"<p>From Corbridge on the Tyne to Carlisle on the Eden it followed the natural corridor of the Tyne and Irthing valleys rather than the ridge line that Hadrian’s Wall would later take.</p><p>Forts were built along it under the Flavian emperors and then more densely under Trajan: Vindolanda, Nether Denton, Carvoran and others. For roughly a generation, from about AD 105 until the wall was begun around AD 122, this string of forts along a road was the northern frontier of the Roman empire in Britain.</p>",
 		modern:
 			"<p>The A69 between Corbridge and Carlisle shares the corridor rather than the alignment, taking an easier course along the valley bottom where the Roman road held higher ground.</p><p>The minor road known as the Military Road, the B6318, is a different thing entirely and is largely eighteenth century, built on the wall rather than on the Stanegate.</p>",
 		seeing:
-			"<p>Vindolanda is the essential visit. The fort and its excavated civilian settlement sit directly on the Stanegate, and the site's waterlogged deposits produced the writing tablets that are the richest surviving evidence of everyday life on the empire's northern frontier.</p><p>The stretch of surviving road immediately outside the Vindolanda site is visible and walkable, with an original Roman milestone still standing in position beside it.</p>",
+			"<p>Vindolanda is the essential visit. The fort and its excavated civilian settlement sit directly on the Stanegate, and the site’s waterlogged deposits produced the writing tablets that are the richest surviving evidence of everyday life on the empire’s northern frontier.</p><p>The stretch of surviving road immediately outside the Vindolanda site is visible and walkable, with an original Roman milestone still standing in position beside it.</p>",
 		faq: [
 			{
-				q: "Is the Stanegate older than Hadrian's Wall?",
-				a: "Yes. The road and its forts were established under Trajan in the early second century, on the line of still earlier Flavian forts. Hadrian's Wall was begun around AD 122, a little to the north, and the Stanegate then became its supply road.",
+				q: "Is the Stanegate older than Hadrian’s Wall?",
+				a: "Yes. The road and its forts were established under Trajan in the early second century, on the line of still earlier Flavian forts. Hadrian’s Wall was begun around AD 122, a little to the north, and the Stanegate then became its supply road.",
 			},
 			{
 				q: "Where can I see the Stanegate?",
@@ -243,7 +243,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 		modern:
 			"<p>Very little of it. On a map the stretch south of Bourne is easy to pick out as an unusually straight run among otherwise unremarkable country roads; north of Bourne it has largely gone.</p>",
 		seeing:
-			"<p>The fen-edge lanes around Baston and Kate's Bridge give the clearest sense of it. This is quiet, flat country and the road's straightness across it is unmistakable.</p><p>Nearby, the Roman town at Water Newton and the Car Dyke, a major Roman watercourse running roughly parallel, put the road in the context of a heavily engineered fenland landscape.</p>",
+			"<p>The fen-edge lanes around Baston and Kate’s Bridge give the clearest sense of it. This is quiet, flat country and the road’s straightness across it is unmistakable.</p><p>Nearby, the Roman town at Water Newton and the Car Dyke, a major Roman watercourse running roughly parallel, put the road in the context of a heavily engineered fenland landscape.</p>",
 		faq: [
 			{
 				q: "Why is it called King Street?",
@@ -279,13 +279,13 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 		route:
 			"<p><em>Calleva Atrebatum</em> at Silchester, at the western end, was a walled town, the tribal capital of the Atrebates and a major road hub in its own right.</p><p>The road crossed the Thames at <em>Pontes</em> near Staines, then ran across the Bagshot heaths and the sandy country of east Berkshire, through what is now Crowthorne and Wokingham, before approaching Silchester from the east. The line is direct and fast, chosen for speed across poor and thinly settled ground.</p>",
 		modern:
-			"<p>The A4 and the A30 both run in the same broad corridor without following the Roman line closely. Much of the road's central section crosses ground that was later heath, forest and army training land, so no modern route adopted it.</p>",
+			"<p>The A4 and the A30 both run in the same broad corridor without following the Roman line closely. Much of the road’s central section crosses ground that was later heath, forest and army training land, so no modern route adopted it.</p>",
 		seeing:
 			"<p>Silchester is the destination and it is remarkable: the town was abandoned rather than built over, so the complete circuit of the Roman walls and the amphitheatre survive in open countryside, with a public footpath round the whole circuit.</p><p>For the road itself, the wooded stretches around Crowthorne and through Swinley Forest carry a clear <em>agger</em> along public paths.</p>",
 		faq: [
 			{
-				q: "Why is it called the Devil's Highway?",
-				a: "The name is medieval. Anglo-Saxon and later travellers who found a dead straight metalled road running across empty heath, built by no one they knew of, attributed it to the devil. The same instinct named the Devil's Causeway in Northumberland and the Devil's Dyke in Cambridgeshire.",
+				q: "Why is it called the Devil’s Highway?",
+				a: "The name is medieval. Anglo-Saxon and later travellers who found a dead straight metalled road running across empty heath, built by no one they knew of, attributed it to the devil. The same instinct named the Devil’s Causeway in Northumberland and the Devil’s Dyke in Cambridgeshire.",
 			},
 			{
 				q: "What was at the end of the road?",
@@ -357,33 +357,33 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 		modern:
 			"<p>Essentially none. The A686 and A689 cross the same country but take different lines. The Maiden Way runs over ground that no modern road has ever wanted, and it survives largely because of that.</p>",
 		seeing:
-			"<p>The stretch across the moor above Kirkland, climbing towards Melmerby Fell, is the classic one. In the right light the road shows as a pale ribbon running dead straight up the heather.</p><p>At the northern end, the Roman Army Museum at Carvoran sits at the road's junction with Hadrian's Wall, next to some of the best-preserved wall country.</p>",
+			"<p>The stretch across the moor above Kirkland, climbing towards Melmerby Fell, is the classic one. In the right light the road shows as a pale ribbon running dead straight up the heather.</p><p>At the northern end, the Roman Army Museum at Carvoran sits at the road’s junction with Hadrian’s Wall, next to some of the best-preserved wall country.</p>",
 		faq: [
 			{
 				q: "Why is it called the Maiden Way?",
-				a: "Most likely from the Maiden Castle fortlet on Stainmore, which the road passes. The medieval forms are Via Puellarum and Maydengathe, both meaning the maidens' road, so reading the name as untaken ground is probably a later rationalisation.",
+				a: "Most likely from the Maiden Castle fortlet on Stainmore, which the road passes. The medieval forms are Via Puellarum and Maydengathe, both meaning the maidens’ road, so reading the name as untaken ground is probably a later rationalisation.",
 			},
 			{
 				q: "Why did the Romans build a road over such high ground?",
-				a: "Two reasons. It was the direct line between the Eden valley forts and the western end of Hadrian's Wall, and it served the lead and silver mines of Alston Moor, which were worked under state control.",
+				a: "Two reasons. It was the direct line between the Eden valley forts and the western end of Hadrian’s Wall, and it served the lead and silver mines of Alston Moor, which were worked under state control.",
 			},
 		],
 	},
 
 	"devils-causeway": {
 		route:
-			"<p>The Portgate sits on the high ground where Dere Street crosses Hadrian's Wall. From there the road ran north-east across Northumberland to the mouth of the Tweed, about fifty-five miles.</p><p>It crossed the Wansbeck, the Coquet and the Aln, serving the forts and settlements of the north-east coastal plain. Its purpose was to give the army a route up the eastern side of Northumberland without funnelling everything through the Cheviot crossings that Dere Street used.</p>",
+			"<p>The Portgate sits on the high ground where Dere Street crosses Hadrian’s Wall. From there the road ran north-east across Northumberland to the mouth of the Tweed, about fifty-five miles.</p><p>It crossed the Wansbeck, the Coquet and the Aln, serving the forts and settlements of the north-east coastal plain. Its purpose was to give the army a route up the eastern side of Northumberland without funnelling everything through the Cheviot crossings that Dere Street used.</p>",
 		modern:
 			"<p>The A697 touches, crosses and briefly follows the line in the middle of the county, and minor roads and farm tracks sit on it further north. No major modern road took it up, so much of its length crosses open farmland as a hedge line, a field boundary or a right of way.</p>",
 		seeing:
-			"<p>Ordnance Survey maps mark long stretches simply as Roman Road, and the line is easy to follow on the ground north of Longframlington and towards Lowick.</p><p>The country it crosses is quiet and open, and the road's straightness across the rolling Northumberland farmland is plain from any rise.</p>",
+			"<p>Ordnance Survey maps mark long stretches simply as Roman Road, and the line is easy to follow on the ground north of Longframlington and towards Lowick.</p><p>The country it crosses is quiet and open, and the road’s straightness across the rolling Northumberland farmland is plain from any rise.</p>",
 		faq: [
 			{
-				q: "Why is it called the Devil's Causeway?",
-				a: "The same medieval instinct that named the Devil's Highway in Berkshire. A dead straight road running for sixty miles across empty country, built by nobody within memory, was easier to attribute to the devil than to explain.",
+				q: "Why is it called the Devil’s Causeway?",
+				a: "The same medieval instinct that named the Devil’s Highway in Berkshire. A dead straight road running for sixty miles across empty country, built by nobody within memory, was easier to attribute to the devil than to explain.",
 			},
 			{
-				q: "Where did the Devil's Causeway go?",
+				q: "Where did the Devil’s Causeway go?",
 				a: "From a junction with Dere Street at the Portgate, north of Corbridge, north-east across Northumberland to the mouth of the Tweed at Berwick, about fifty-five miles.",
 			},
 		],
@@ -391,7 +391,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 
 	"high-street": {
 		route:
-			"<p>The road climbed from the fort at <em>Galava</em> at Ambleside, at the head of Windermere, up onto the long north-south ridge above Kirkstone and held to it for most of its length before dropping into the Eden valley at <em>Brocavum</em> at Brougham near Penrith.</p><p>Along the ridge itself there is open fell and no shelter of any kind. The ridge has taken the road's name: the mountain is called High Street, one of very few English hills named after a piece of Roman infrastructure. Not every archaeologist accepts the whole line as Roman, since much of it survives as a worn hollow rather than a built embankment.</p>",
+			"<p>The road climbed from the fort at <em>Galava</em> at Ambleside, at the head of Windermere, up onto the long north-south ridge above Kirkstone and held to it for most of its length before dropping into the Eden valley at <em>Brocavum</em> at Brougham near Penrith.</p><p>Along the ridge itself there is open fell and no shelter of any kind. The ridge has taken the road’s name: the mountain is called High Street, one of very few English hills named after a piece of Roman infrastructure. Not every archaeologist accepts the whole line as Roman, since much of it survives as a worn hollow rather than a built embankment.</p>",
 		modern:
 			"<p>None whatsoever. No modern road follows it, and none ever will. The A592 over Kirkstone Pass crosses the same range by a wholly different and much lower line.</p>",
 		seeing:
@@ -437,11 +437,11 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 
 	"military-way": {
 		route:
-			"<p>Behind Hadrian's Wall it ran the full width of the country from Wallsend to Bowness-on-Solway, generally a little to the south of the wall and between it and the Vallum. The Antonine Wall's shorter equivalent ran from the Forth to the Clyde.</p><p>Its purpose was lateral movement: getting men and supplies quickly along the frontier rather than through it.</p>",
+			"<p>Behind Hadrian’s Wall it ran the full width of the country from Wallsend to Bowness-on-Solway, generally a little to the south of the wall and between it and the Vallum. The Antonine Wall’s shorter equivalent ran from the Forth to the Clyde.</p><p>Its purpose was lateral movement: getting men and supplies quickly along the frontier rather than through it.</p>",
 		modern:
-			"<p>The B6318, confusingly called the Military Road, is an eighteenth-century construction built largely on top of Hadrian's Wall itself after the Jacobite rising, not on the Roman Military Way. The two should not be confused.</p>",
+			"<p>The B6318, confusingly called the Military Road, is an eighteenth-century construction built largely on top of Hadrian’s Wall itself after the Jacobite rising, not on the Roman Military Way. The two should not be confused.</p>",
 		seeing:
-			"<p>The clearest surviving stretches are in the central sector of Hadrian's Wall, between Housesteads and Steel Rigg, where the Roman road shows as a low raised band of grass and stone running parallel to the wall a short distance south of it.</p><p>Walk the Hadrian's Wall Path through that section and the Military Way, the Vallum and the wall are all visible together, which makes the logic of the whole frontier system suddenly obvious.</p>",
+			"<p>The clearest surviving stretches are in the central sector of Hadrian’s Wall, between Housesteads and Steel Rigg, where the Roman road shows as a low raised band of grass and stone running parallel to the wall a short distance south of it.</p><p>Walk the Hadrian’s Wall Path through that section and the Military Way, the Vallum and the wall are all visible together, which makes the logic of the whole frontier system suddenly obvious.</p>",
 		faq: [
 			{
 				q: "Is the Military Road the same as the Military Way?",
@@ -474,15 +474,15 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 	},
 	"via-appia": {
 		route:
-			"<p>The road left <em>Roma</em> by the Porta Capena in the old Servian wall. When the Aurelian Walls went up in the third century AD the road's gate in the new wall was the Porta Appia, now Porta San Sebastiano. It climbed the Alban Hills past <em>Aricia</em>, then ran almost dead straight across the Pontine plain. In 37 BC Horace crossed the marshes here by night on a canal barge. At <em>Tarracina</em>, modern Terracina, the coast pinches against the cliff of Pisco Montano. Under Trajan, engineers cut the rock back to carry the road round it.</p><p>Beyond, it turned inland through <em>Fundi</em> at Fondi and the hills around Itri, met the sea again at Formia and crossed the Liris, today's Garigliano, at <em>Minturnae</em>. Appius Claudius's road ended at <em>Capua</em>, the modern Santa Maria Capua Vetere. The extension ran east through the Caudine valley at <em>Caudium</em>, near Montesarchio, and entered <em>Beneventum</em> over the Ponte Leproso.</p><p>From Benevento the survey follows the inland line over the Apennines: <em>Aeclanum</em> near Mirabella Eclano, then <em>Aquilonia</em>, then <em>Venusia</em> at Venosa, where Horace was born. It came down to <em>Tarentum</em> on the Gulf of Taranto and turned east across the heel of Italy by way of <em>Uria</em>, now Oria, to <em>Brundisium</em>.</p>",
+			"<p>The road left <em>Roma</em> by the Porta Capena in the old Servian wall. When the Aurelian Walls went up in the third century AD the road’s gate in the new wall was the Porta Appia, now Porta San Sebastiano. It climbed the Alban Hills past <em>Aricia</em>, then ran almost dead straight across the Pontine plain. In 37 BC Horace crossed the marshes here by night on a canal barge. At <em>Tarracina</em>, modern Terracina, the coast pinches against the cliff of Pisco Montano. Under Trajan, engineers cut the rock back to carry the road round it.</p><p>Beyond, it turned inland through <em>Fundi</em> at Fondi and the hills around Itri, met the sea again at Formia and crossed the Liris, today’s Garigliano, at <em>Minturnae</em>. Appius Claudius’s road ended at <em>Capua</em>, the modern Santa Maria Capua Vetere. The extension ran east through the Caudine valley at <em>Caudium</em>, near Montesarchio, and entered <em>Beneventum</em> over the Ponte Leproso.</p><p>From Benevento the survey follows the inland line over the Apennines: <em>Aeclanum</em> near Mirabella Eclano, then <em>Aquilonia</em>, then <em>Venusia</em> at Venosa, where Horace was born. It came down to <em>Tarentum</em> on the Gulf of Taranto and turned east across the heel of Italy by way of <em>Uria</em>, now Oria, to <em>Brundisium</em>.</p>",
 		modern:
-			"<p>Italy's SS7, the Strada Statale <em>Via Appia</em>, inherited both the name and much of the line. Created in 1928, it runs a little over 713 km from Rome to Brindisi, well over a hundred kilometres longer than the Roman road, because it bends to serve modern towns. In Rome itself traffic takes the Via Appia Nuova, laid out in 1784, while the old road runs parallel as the Appia Antica; the two meet again near Frattocchie.</p><p>The closest match is the Pontine plain. Between Latina and Terracina the SS7 sits back on the Roman alignment and runs straight for mile after mile. Beyond Capua it crosses the Caudine valley past Montesarchio to Benevento, close to the ancient line, before the two drift apart in the Apennines of Irpinia and Basilicata.</p>",
+			"<p>Italy’s SS7, the Strada Statale <em>Via Appia</em>, inherited both the name and much of the line. Created in 1928, it runs a little over 713 km from Rome to Brindisi, well over a hundred kilometres longer than the Roman road, because it bends to serve modern towns. In Rome itself traffic takes the Via Appia Nuova, laid out in 1784, while the old road runs parallel as the Appia Antica; the two meet again near Frattocchie.</p><p>The closest match is the Pontine plain. Between Latina and Terracina the SS7 sits back on the Roman alignment and runs straight for mile after mile. Beyond Capua it crosses the Caudine valley past Montesarchio to Benevento, close to the ancient line, before the two drift apart in the Apennines of Irpinia and Basilicata.</p>",
 		seeing:
 			"<p>The Appia Antica south of Porta San Sebastiano is the place to walk it. Past the catacombs of San Callisto and San Sebastiano it reaches the Tomb of Caecilia Metella, a drum-shaped mausoleum of the late Republic, then runs between tombs and umbrella pines past the Villa of the Quintilii to the great round mausoleum of Casal Rotondo. Long stretches keep their original basalt blocks.</p><p>Further south, the paved road runs through the excavated town at <em>Minturnae</em>. In Terracina the Trajanic cut at Pisco Montano still shows its carved numerals, ending in CXX, 120 Roman feet, about a metre above the present road. At Brindisi a single Roman column stands at the head of the harbour steps, traditionally the end of the road. Its fallen twin was given to Lecce in the seventeenth century and now carries a statue of Saint Oronzo.</p>",
 		faq: [
 			{
 				q: "How long is the Via Appia?",
-				a: "About 540 km from Rome to Brindisi, traditionally 365 Roman miles: 132 to Capua and 233 beyond. The line on this site's map measures about 575 km because it traces each surveyed segment, bends and all.",
+				a: "About 540 km from Rome to Brindisi, traditionally 365 Roman miles: 132 to Capua and 233 beyond. The line on this site’s map measures about 575 km because it traces each surveyed segment, bends and all.",
 			},
 			{
 				q: "Who built the Via Appia?",
@@ -490,7 +490,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 			},
 			{
 				q: "Is the Via Appia a UNESCO World Heritage Site?",
-				a: "Yes. It was inscribed in July 2024 as Via Appia. Regina Viarum, Italy's sixtieth World Heritage Site. The listing also covers the Via Traiana, Trajan's later route from Benevento to Brindisi.",
+				a: "Yes. It was inscribed in July 2024 as Via Appia. Regina Viarum, Italy’s sixtieth World Heritage Site. The listing also covers the Via Traiana, Trajan’s later route from Benevento to Brindisi.",
 			},
 		],
 	},
@@ -522,7 +522,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 		modern:
 			"<p>In the mountains the modern road keeps to the valley floor the Roman surveyors chose. The Italian SS24 runs from Susa over Montgen\u00e8vre. On the French side the N94 follows the Durance from Brian\u00e7on through Embrun to Gap. Between Gap and Sisteron the N85 stays close to the same corridor.</p><p>West of the Durance the line is broken, surviving as lanes, field edges and the occasional straight stretch of departmental road through the Luberon country. In Languedoc the old Route Nationale 113, since renumbered as departmental roads, shadows it from N\u00eemes towards Narbonne; the A9 motorway runs roughly parallel all the way to the border. South of Perpignan the old N9 through Le Boulou and Les Cluses keeps very close to the inland branch over the pass.</p>",
 		seeing:
-			"<p><em>Ambrussum</em>, near Villetelle between N\u00eemes and Montpellier, is the best place to stand on the road itself. About 200 metres of paving, scored with cart ruts, climbs beside an Iron Age hillfort. A single arch of the Pont Ambroix still stands in the Vidourle. A small museum sits on the site. In Narbonne a section of the road found in 1997 lies open in the Place de l'H\u00f4tel de Ville, a few steps below the modern square.</p><p>The three-arched Pont Julien near Bonnieux carried the road over the Calavon and took car traffic until 2005; it is now on a cycle route. At Les Cluses, below the Pyrenean pass, a late Roman gate tower stands on the road and two forts guard it, built partly with blocks taken from Pompey's trophy. Excavation at Panissars in 1984 found the trophy's foundations and wheel ruts cut into the rock.</p>",
+			"<p><em>Ambrussum</em>, near Villetelle between N\u00eemes and Montpellier, is the best place to stand on the road itself. About 200 metres of paving, scored with cart ruts, climbs beside an Iron Age hillfort. A single arch of the Pont Ambroix still stands in the Vidourle. A small museum sits on the site. In Narbonne a section of the road found in 1997 lies open in the Place de l'H\u00f4tel de Ville, a few steps below the modern square.</p><p>The three-arched Pont Julien near Bonnieux carried the road over the Calavon and took car traffic until 2005; it is now on a cycle route. At Les Cluses, below the Pyrenean pass, a late Roman gate tower stands on the road and two forts guard it, built partly with blocks taken from Pompey’s trophy. Excavation at Panissars in 1984 found the trophy’s foundations and wheel ruts cut into the rock.</p>",
 		faq: [
 			{
 				q: "Who built the Via Domitia?",
@@ -540,7 +540,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 	},
 	"via-aurelia": {
 		route:
-			"<p>The road left Rome by the Porta Aurelia on the Janiculum, today's Porta San Pancrazio. It headed west to the sea at <em>Alsium</em>, near Ladispoli. From there it kept close to the shore: past <em>Pyrgi</em>, the old port of Etruscan Caere at Santa Severa, through <em>Castrum Novum</em> near Santa Marinella and on to <em>Centumcellae</em>, where Trajan built the harbour that grew into Civitavecchia.</p><p>Further north it passed <em>Forum Aurelii</em> (probably near Montalto di Castro) before reaching <em>Cosa</em>, the Latin colony of 273 BC on its hill above the lagoon at Ansedonia. The next station was <em>Telamon</em> at Talamone, where Roman armies destroyed a Gallic invasion in 225 BC. The surveyed line then crosses the Maremma to <em>Populonium</em>, the Etruscan iron-smelting town on the headland above the Gulf of Baratti.</p><p>The last stretch ran up the coast to <em>Vada Volaterrana</em>, the harbour of inland Volterra. From there it continued to <em>Pisae</em>, where the Aurelia proper ended and the road of Scaurus began.</p>",
+			"<p>The road left Rome by the Porta Aurelia on the Janiculum, today’s Porta San Pancrazio. It headed west to the sea at <em>Alsium</em>, near Ladispoli. From there it kept close to the shore: past <em>Pyrgi</em>, the old port of Etruscan Caere at Santa Severa, through <em>Castrum Novum</em> near Santa Marinella and on to <em>Centumcellae</em>, where Trajan built the harbour that grew into Civitavecchia.</p><p>Further north it passed <em>Forum Aurelii</em> (probably near Montalto di Castro) before reaching <em>Cosa</em>, the Latin colony of 273 BC on its hill above the lagoon at Ansedonia. The next station was <em>Telamon</em> at Talamone, where Roman armies destroyed a Gallic invasion in 225 BC. The surveyed line then crosses the Maremma to <em>Populonium</em>, the Etruscan iron-smelting town on the headland above the Gulf of Baratti.</p><p>The last stretch ran up the coast to <em>Vada Volaterrana</em>, the harbour of inland Volterra. From there it continued to <em>Pisae</em>, where the Aurelia proper ended and the road of Scaurus began.</p>",
 		modern:
 			"<p>The SS1 <em>Via Aurelia</em>, created in 1928, carries the Roman name for nearly 700 km from Rome to Ventimiglia. Between Rome and Grosseto it is largely dual carriageway, in places sharing its course with the A12 motorway. Along the Lazio coast old and new roads are rarely far apart, though finds at Santa Marinella show the Roman paving ran a little nearer the sea, in places now under water.</p><p>North of Grosseto the fit loosens. The Variante Aurelia, an expressway of the 1980s and 1990s, takes through traffic inland of the coastal towns as far as Rosignano; the older road it replaced, now in provincial hands, keeps closer to the ancient route. In Rome the first stretch survives on its own as the Via Aurelia Antica, a narrow road running out from the Porta San Pancrazio.</p>",
 		seeing:
@@ -562,11 +562,11 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 	},
 	"via-flaminia": {
 		route:
-			"<p>Inside the city the road ran north across the <em>Campus Martius</em> on the line of today's Via del Corso and left by the Porta Flaminia, now the Porta del Popolo. About three kilometres out it crossed the Tiber on the <em>Pons Mulvius</em>, rebuilt in stone by Marcus Aemilius Scaurus in 109 BC. It then headed north past <em>Saxa Rubra</em> to <em>Ocriculum</em> at Otricoli.</p><p>At <em>Narnia</em> it crossed the Nera. The surveyed line then takes the older western branch, through <em>Carsulae</em> and <em>Mevania</em> at Bevagna; a later eastern branch, which the survey labels the <em>Flaminia nova</em>, went by Terni and Spoleto and rejoined it near Foligno. Beyond, the road ran by <em>Nuceria Camellaria</em> at Nocera Umbra and up to the Apennine pass at Scheggia.</p><p>On the Adriatic side it came down through <em>Cales</em> at Cagli and the narrow Furlo gorge, the station the Romans called <em>Intercisa</em>, then past <em>Forum Sempronii</em> at Fossombrone in the Metauro valley. At <em>Fanum Fortunae</em> it met the coast and turned north through <em>Pisaurum</em> at Pesaro to finish at <em>Ariminum</em>, where the <em>Via Aemilia</em> took travellers on across the Po plain to Piacenza.</p>",
+			"<p>Inside the city the road ran north across the <em>Campus Martius</em> on the line of today’s Via del Corso and left by the Porta Flaminia, now the Porta del Popolo. About three kilometres out it crossed the Tiber on the <em>Pons Mulvius</em>, rebuilt in stone by Marcus Aemilius Scaurus in 109 BC. It then headed north past <em>Saxa Rubra</em> to <em>Ocriculum</em> at Otricoli.</p><p>At <em>Narnia</em> it crossed the Nera. The surveyed line then takes the older western branch, through <em>Carsulae</em> and <em>Mevania</em> at Bevagna; a later eastern branch, which the survey labels the <em>Flaminia nova</em>, went by Terni and Spoleto and rejoined it near Foligno. Beyond, the road ran by <em>Nuceria Camellaria</em> at Nocera Umbra and up to the Apennine pass at Scheggia.</p><p>On the Adriatic side it came down through <em>Cales</em> at Cagli and the narrow Furlo gorge, the station the Romans called <em>Intercisa</em>, then past <em>Forum Sempronii</em> at Fossombrone in the Metauro valley. At <em>Fanum Fortunae</em> it met the coast and turned north through <em>Pisaurum</em> at Pesaro to finish at <em>Ariminum</em>, where the <em>Via Aemilia</em> took travellers on across the Po plain to Piacenza.</p>",
 		modern:
 			"<p>The SS3 <em>Via Flaminia</em> runs for about 284 km from Rome to Fano and stays close to the Roman road for much of the way. In Umbria, though, it takes the eastern branch through Terni, Spoleto and Foligno. The western branch drawn on this map, through <em>Carsulae</em> and Bevagna, is now mostly minor country roads. The modern road is signed SR3 in Lazio and SP3 across much of the Marche, where the state handed sections to regional and provincial authorities.</p><p>At the Furlo a four-lane expressway now bypasses the gorge in a tunnel more than three kilometres long, leaving the old road to local traffic. From Fano to Rimini the SS16 Adriatica takes the same coastal course as the Roman road.</p>",
 		seeing:
-			"<p>The Furlo gorge, a state nature reserve between Acqualagna and Fossombrone, is the best single stop. Vespasian's tunnel, about 38 metres long, was cut in AD 76 or 77 beside a much smaller and older passage, probably Etruscan or Umbrian. The old road still passes through it.</p><p>At <em>Carsulae</em>, an abandoned town near San Gemini, the road survives as the main street with its kerbs and gutters and runs under the one standing arch of the gate known as the Arco di Traiano. Narni keeps a single surviving arch of the Augustan bridge over the Nera, about 30 metres high. Rimini's Arch of Augustus, dated to 27 BC, still marks the point where the road reached the town. Fano has a second Arch of Augustus, of AD 9, where it entered <em>Fanum Fortunae</em>.</p>",
+			"<p>The Furlo gorge, a state nature reserve between Acqualagna and Fossombrone, is the best single stop. Vespasian’s tunnel, about 38 metres long, was cut in AD 76 or 77 beside a much smaller and older passage, probably Etruscan or Umbrian. The old road still passes through it.</p><p>At <em>Carsulae</em>, an abandoned town near San Gemini, the road survives as the main street with its kerbs and gutters and runs under the one standing arch of the gate known as the Arco di Traiano. Narni keeps a single surviving arch of the Augustan bridge over the Nera, about 30 metres high. Rimini’s Arch of Augustus, dated to 27 BC, still marks the point where the road reached the town. Fano has a second Arch of Augustus, of AD 9, where it entered <em>Fanum Fortunae</em>.</p>",
 		faq: [
 			{
 				q: "Is the SS3 a Roman road?",
@@ -608,7 +608,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 		route:
 			"<p>The road left <em>Beneventum</em> and crossed the Calore by the Ponte Valentino, then climbed north-east into the Apennines. Ruined bridges mark the ascent; the Ponte delle Chianche near Buonalbergo is the best known. It passed <em>Aequum Tuticum</em>, at Sant'Eleuterio near Ariano Irpino, and crossed the watershed close to the San Vito pass, some 947 metres up.</p><p>It came down to <em>Aecae</em> at Troia, on the edge of the Tavoliere, and ran east across the plain to <em>Herdoniae</em> near Ordona, crossing the Cervaro by a long bridge whose remains survive at Ponte Rotto. From there it crossed the Ofanto to <em>Canusium</em> at Canosa di Puglia.</p><p>Beyond Canosa it turned towards the sea through <em>Butuntum</em> at Bitonto. The survey then runs south-east to <em>Egnatia</em> near Fasano, a walled port town where the road reached the coast. It then follows the shore past <em>Ad Speluncas</em>, a road station whose name means 'at the caves', to <em>Brundisium</em>. Ancient sources also record a coastal variant through <em>Barium</em> at Bari, which the survey does not draw.</p>",
 		modern:
-			"<p>No single modern road follows the <em>Via Traiana</em>. Its mountain section fell out of use in the eighteenth century, replaced by the Bourbon highway known as the Via regia delle Puglie, the ancestor of today's SS90 from Benevento towards Foggia. The SS90 shares the Roman road's general direction through the Apennines but seldom its exact course.</p><p>On the plain, minor roads and farm tracks pick up stretches of the line between Troia, Ordona and Canosa, though few are signposted as Roman. Towards the end, the coastal dual carriageway between Fasano and Brindisi runs roughly parallel to the last leg, close to but not on the ancient alignment.</p>",
+			"<p>No single modern road follows the <em>Via Traiana</em>. Its mountain section fell out of use in the eighteenth century, replaced by the Bourbon highway known as the Via regia delle Puglie, the ancestor of today’s SS90 from Benevento towards Foggia. The SS90 shares the Roman road’s general direction through the Apennines but seldom its exact course.</p><p>On the plain, minor roads and farm tracks pick up stretches of the line between Troia, Ordona and Canosa, though few are signposted as Roman. Towards the end, the coastal dual carriageway between Fasano and Brindisi runs roughly parallel to the last leg, close to but not on the ancient alignment.</p>",
 		seeing:
 			"<p>Egnazia, near Fasano, is the best place to stand on the road. The Museo e Parco Archeologico di Egnazia keeps the excavated town behind its walls; the paved <em>Via Traiana</em> runs through the middle of it. At Herdonia, outside Ordona, Belgian excavations begun in 1962 uncovered a forum, a basilica, a circular market and baths set along the road, where wheel ruts are still visible in the stones.</p><p>At Benevento the Arch of Trajan, 15.6 metres high and built between 114 and 117, stands near the start of the road; one of the panels inside the passage shows the emperor sacrificing at its opening. Milestones survive at Bari, Trani and Ascoli Satriano. Another, marked LXXXI, 81 Roman miles, stands on a street corner in Cerignola.</p>",
 		faq: [
@@ -618,7 +618,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 			},
 			{
 				q: "How long is the Via Traiana?",
-				a: "Roughly 300 km from Benevento to Brindisi. The line on this site's map measures about 294 km; ancient itinerary distances make it slightly longer than the Via Appia between the same two cities.",
+				a: "Roughly 300 km from Benevento to Brindisi. The line on this site’s map measures about 294 km; ancient itinerary distances make it slightly longer than the Via Appia between the same two cities.",
 			},
 			{
 				q: "What is the difference between the Via Appia and the Via Traiana?",
@@ -632,7 +632,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 		modern:
 			"<p>In Wallonia long stretches survive as minor roads and farm tracks still signed Chauss\u00e9e Brunehaut or Chauss\u00e9e Romaine, holding the Roman alignment for kilometres at a time across open arable land. Between Tongeren and Maastricht the line is more fragmentary, kept by lanes and field boundaries and visible on nineteenth-century maps.</p><p>In Germany the eastern section is the best preserved: much of the stretch between J\u00fclich and Cologne is still a road. The exception is the Hambach open-cast lignite mine, which has erased the line between J\u00fclich and Elsdorf. At the Cologne end, from Weiden into the city, Aachener Stra\u00dfe follows the Roman course. Br\u00fcnestra\u00dfe in Baesweiler, west of J\u00fclich, keeps the old name.</p>",
 		seeing:
-			"<p>Tongeren makes the best base. The Gallo-Romeins Museum holds the finds of the town the Romans founded. Long runs of the second-century city wall still stand to the north and west. At Grand-Rosi\u00e8re-Hottomont, in the commune of Ramillies, the tumulus of Hottomont rises about ten metres beside the road: a Roman burial mound, probably of the second century, excavated in 1921.</p><p>At Bavay the Forum antique museum stands beside the excavated forum and its cryptoportico. In Heerlen the bath house of <em>Coriovallum</em>, among the best-preserved Roman buildings in the Netherlands, is shown under cover in the town's Roman museum, which is due to be rebuilt around it. J\u00fclich's Museum Zitadelle has a room given over to the road; the nearby Sophienh\u00f6he carries replica milestones.</p>",
+			"<p>Tongeren makes the best base. The Gallo-Romeins Museum holds the finds of the town the Romans founded. Long runs of the second-century city wall still stand to the north and west. At Grand-Rosi\u00e8re-Hottomont, in the commune of Ramillies, the tumulus of Hottomont rises about ten metres beside the road: a Roman burial mound, probably of the second century, excavated in 1921.</p><p>At Bavay the Forum antique museum stands beside the excavated forum and its cryptoportico. In Heerlen the bath house of <em>Coriovallum</em>, among the best-preserved Roman buildings in the Netherlands, is shown under cover in the town’s Roman museum, which is due to be rebuilt around it. J\u00fclich’s Museum Zitadelle has a room given over to the road; the nearby Sophienh\u00f6he carries replica milestones.</p>",
 		faq: [
 			{
 				q: "Why is it called the Via Belgica?",
@@ -652,13 +652,13 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 		route:
 			"<p>The road left <em>Bostra</em>, the provincial capital. It ran south-west through the station of <em>Thantia</em> into what is now Jordan, a straight line across the basalt country east of Mafraq. It passed the road station at Khirbet es-Samra and the springs at Zarqa before reaching <em>Philadelphia</em>, the Decapolis city beneath modern Amman.</p><p>South of Amman it crossed the plateau through <em>Esbus</em> at Hesban, Madaba and <em>Dibon</em> at Dhiban, then went down into the Wadi Mujib, the Arnon of the Bible. It climbed out the far side. On the plateau of Moab came <em>Areopolis</em>, also called <em>Rabbathmoba</em>, at Rabba, then <em>Characmoba</em> at Kerak.</p><p>Beyond the Wadi Hasa the road climbed through <em>Thornia</em> and <em>Negla</em>, in the uplands near Shobak, to Petra, the old Nabataean capital. South of the city it crossed the high plateau by <em>Zodocatha</em> at Sadaqa and <em>Auara</em> at Humayma, a Nabataean town given a Roman fort, then followed the Wadi Yitm down to <em>Aila</em> on the Gulf of Aqaba.</p>",
 		modern:
-			"<p>Jordan's Highway 35, still signed for visitors as the King's Highway, follows the <em>Via Nova</em>'s corridor from Madaba through Dhiban, Kerak and Tafila to Shobak. It is the same route more than the same road: both go through the plateau towns and across the same canyons, but stretches of Roman paving survive off the asphalt, notably on the southern slopes of the Wadi Mujib and east of Shobak. North of Amman the main road through Zarqa and Mafraq runs close to the Roman line. Beyond Mafraq village streets sit directly on top of it as it heads for Bosra. In the far south the Desert Highway takes over, descending the Wadi Yitm to Aqaba as the Roman road did.</p>",
+			"<p>Jordan’s Highway 35, still signed for visitors as the King’s Highway, follows the <em>Via Nova</em>’s corridor from Madaba through Dhiban, Kerak and Tafila to Shobak. It is the same route more than the same road: both go through the plateau towns and across the same canyons, but stretches of Roman paving survive off the asphalt, notably on the southern slopes of the Wadi Mujib and east of Shobak. North of Amman the main road through Zarqa and Mafraq runs close to the Roman line. Beyond Mafraq village streets sit directly on top of it as it heads for Bosra. In the far south the Desert Highway takes over, descending the Wadi Yitm to Aqaba as the Roman road did.</p>",
 		seeing:
-			"<p>The finest surviving stretch lies around the village of Ba'ij, about ten kilometres east-north-east of Mafraq. Here the paving runs for long distances towards the Syrian border, with a distinct later widening along its eastern edge. At least one group of milestones still stands where it was set up. Umm el-Jimal, the basalt Roman and Byzantine town, is a short drive away.</p><p>At the southern end, a Trajanic milestone from Khirbet al-Kithara in the Wadi Yitm is shown in the Aqaba Archaeological Museum. Humayma, a few kilometres off the Desert Highway, keeps the walls of its Roman fort. Petra and the Ancient City of Bosra are both UNESCO World Heritage Sites.</p>",
+			"<p>The finest surviving stretch lies around the village of Ba’ij, about ten kilometres east-north-east of Mafraq. Here the paving runs for long distances towards the Syrian border, with a distinct later widening along its eastern edge. At least one group of milestones still stands where it was set up. Umm el-Jimal, the basalt Roman and Byzantine town, is a short drive away.</p><p>At the southern end, a Trajanic milestone from Khirbet al-Kithara in the Wadi Yitm is shown in the Aqaba Archaeological Museum. Humayma, a few kilometres off the Desert Highway, keeps the walls of its Roman fort. Petra and the Ancient City of Bosra are both UNESCO World Heritage Sites.</p>",
 		faq: [
 			{
-				q: "Is the King's Highway in Jordan a Roman road?",
-				a: "In part. The King's Highway is a much older route, mentioned in the Book of Numbers. The Romans rebuilt long stretches of its course as the Via Nova Traiana after AD 106. Today's Highway 35 follows the same corridor through Madaba, Kerak and Shobak, but it is a modern road laid beside or over the Roman one.",
+				q: "Is the King’s Highway in Jordan a Roman road?",
+				a: "In part. The King’s Highway is a much older route, mentioned in the Book of Numbers. The Romans rebuilt long stretches of its course as the Via Nova Traiana after AD 106. Today’s Highway 35 follows the same corridor through Madaba, Kerak and Shobak, but it is a modern road laid beside or over the Roman one.",
 			},
 			{
 				q: "Who built the Via Nova Traiana?",
@@ -666,7 +666,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 			},
 			{
 				q: "How long was the Via Nova Traiana?",
-				a: "A little over 400 kilometres from Bosra in Syria to Aqaba on the Red Sea. The survey line drawn on this site's map measures about 455 kilometres.",
+				a: "A little over 400 kilometres from Bosra in Syria to Aqaba on the Red Sea. The survey line drawn on this site’s map measures about 455 kilometres.",
 			},
 		],
 	},
@@ -676,7 +676,7 @@ export const ROAD_DETAIL: Record<string, RoadDetail> = {
 		modern:
 			"<p>No modern road keeps to the <em>Via Sebaste</em> for long. The highway from Antalya to Burdur crosses the Taurus on its own line. An Ottoman carriage road of the late nineteenth century had already left the Roman pass, which is partly why the ancient roadbed in the D\u00f6\u015feme gorge survived. North of the mountains the roads linking Isparta, Uluborlu and Yalva\u00e7 cover much the same ground, though rarely on the Roman alignment.</p><p>East of Yalva\u00e7 the road towards Bey\u015fehir parts from the ancient route near Kireli. Beyond there the Roman line is easier to trace by its milestones and by the Seljuk caravanserais that later went up beside it than by any modern carriageway. <em>Iconium</em> itself lies beneath the centre of Konya.</p>",
 		seeing:
-			"<p>The D\u00f6\u015feme pass, north of Antalya, holds the finest surviving stretch: about two kilometres of Roman roadbed climbing some 250 metres, with the ruins of a late Roman roadside station and an Augustan milestone still in place near the summit. <em>Perge</em> keeps its Hellenistic gate towers and colonnaded street; many of its finds are in the Antalya Museum.</p><p>At <em>Antiochia</em>, outside Yalva\u00e7, visitors can see the city gate, the temple of Augustus and standing arches of the aqueduct. The Yalva\u00e7 Museum displays fragments of the <em>Res Gestae</em>, Augustus's own account of his reign, found in front of that temple. At Kilistra, near Lystra, a section of the road is cut straight into the bedrock.</p>",
+			"<p>The D\u00f6\u015feme pass, north of Antalya, holds the finest surviving stretch: about two kilometres of Roman roadbed climbing some 250 metres, with the ruins of a late Roman roadside station and an Augustan milestone still in place near the summit. <em>Perge</em> keeps its Hellenistic gate towers and colonnaded street; many of its finds are in the Antalya Museum.</p><p>At <em>Antiochia</em>, outside Yalva\u00e7, visitors can see the city gate, the temple of Augustus and standing arches of the aqueduct. The Yalva\u00e7 Museum displays fragments of the <em>Res Gestae</em>, Augustus’s own account of his reign, found in front of that temple. At Kilistra, near Lystra, a section of the road is cut straight into the bedrock.</p>",
 		faq: [
 			{
 				q: "Why is it called the Via Sebaste?",

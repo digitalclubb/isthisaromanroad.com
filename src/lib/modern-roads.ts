@@ -48,7 +48,7 @@ export const MODERN_ROADS: ModernRoad[] = [
 		road: "stone-street",
 		between: "Canterbury and Lympne",
 		fidelity: "close",
-		note: "One of the most faithful survivals anywhere in Britain. The B2068 follows Stone Street almost exactly for around twenty kilometres over the North Downs and still carries the Roman road's name, though the last stretch down to Lympne is on minor roads.",
+		note: "One of the most faithful survivals anywhere in Britain. The B2068 follows Stone Street almost exactly for around twenty kilometres over the North Downs and still carries the Roman road’s name, though the last stretch down to Lympne is on minor roads.",
 	},
 	{
 		number: "A15",
@@ -152,7 +152,7 @@ export const MODERN_ROADS: ModernRoad[] = [
 		road: "stanegate",
 		between: "Corbridge and Carlisle",
 		fidelity: "loose",
-		note: "The A69 shares the Tyne-Irthing corridor with the Stanegate but takes the easier valley-bottom course where the Roman road held higher ground. Note that the nearby Military Road, the B6318, is an eighteenth-century road built on top of Hadrian's Wall, not a Roman road at all.",
+		note: "The A69 shares the Tyne-Irthing corridor with the Stanegate but takes the easier valley-bottom course where the Roman road held higher ground. Note that the nearby Military Road, the B6318, is an eighteenth-century road built on top of Hadrian’s Wall, not a Roman road at all.",
 	},
 ];
 

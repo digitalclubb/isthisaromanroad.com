@@ -342,7 +342,7 @@ function bboxOfSegments(
 </script>
 
 {#if failed}
-	<p class="failed">The map couldn't be drawn just now.</p>
+	<p class="failed">The map couldn’t be drawn just now.</p>
 {/if}
 <div
 	bind:this={container}

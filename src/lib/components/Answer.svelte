@@ -26,7 +26,7 @@ const dir = $derived(bearingToWords(result.bearingFromUser));
 		<h2 class="word" tabindex="-1">Out of reach.</h2>
 		<RuleGold animated />
 		<p class="sub">
-			The Romans didn't build this far.
+			The Romans didn’t build this far.
 			The nearest known line is
 			{#if name}
 				<em class="roman">{name}</em>,
@@ -47,7 +47,7 @@ const dir = $derived(bearingToWords(result.bearingFromUser));
 		<h2 class="word" tabindex="-1">Yes.</h2>
 		<RuleGold animated />
 		<p class="sub">
-			{#if place}It stands{:else}And you're <em class="emph">walking</em>{/if}
+			{#if place}It stands{:else}And you’re <em class="emph">walking</em>{/if}
 			{place ? "on the line of" : "the line of"}
 			{#if name}<em class="roman">{name}</em>.{:else}an unnamed Roman road.{/if}
 		</p>

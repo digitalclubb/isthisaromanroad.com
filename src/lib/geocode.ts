@@ -60,7 +60,7 @@ export async function geocode(query: string, signal?: AbortSignal): Promise<Geoc
 			throw new UserFacingError("Search timed out. Check your connection and try again.");
 		}
 		throw new UserFacingError(
-			"The place search couldn't be reached. Check your signal and try again.",
+			"The place search couldn’t be reached. Check your signal and try again.",
 		);
 	} finally {
 		clearTimeout(timer);

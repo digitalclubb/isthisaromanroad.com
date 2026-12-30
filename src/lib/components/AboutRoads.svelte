@@ -38,7 +38,7 @@ let { roads, faq }: Props = $props();
 		</p>
 		<p>
 			The reliable test is the record. This site checks your position against
-			<em>Itiner-e</em>, the academic survey of the empire's road network, and tells you how far
+			<em>Itiner-e</em>, the academic survey of the empire’s road network, and tells you how far
 			you are from the nearest mapped line.
 		</p>
 	</div>
@@ -53,20 +53,20 @@ let { roads, faq }: Props = $props();
 		<p>
 			Your exact coordinates never leave your phone: the site downloads the road data for the
 			square of ground around you and does the comparison in the browser. Searching by name
-			instead sends that place name to OpenStreetMap's geocoder, and the map itself is drawn from
-			OpenFreeMap's tiles.
+			instead sends that place name to OpenStreetMap’s geocoder, and the map itself is drawn from
+			OpenFreeMap’s tiles.
 		</p>
 		<p>
-			Coverage is empire-wide, from Scotland to Syria, because the underlying survey is. Britain's
+			Coverage is empire-wide, from Scotland to Syria, because the underlying survey is. Britain’s
 			named roads and the great roads of the empire have hand-written histories; everywhere else
-			falls back to the survey's own record of the road.
+			falls back to the survey’s own record of the road.
 		</p>
 	</div>
 
 	<h2 class="title">The named roads of Britain</h2>
 	<div class="prose">
 		<p>
-			Britain's Roman roads mostly reach us under English names, not Roman ones. Watling Street
+			Britain’s Roman roads mostly reach us under English names, not Roman ones. Watling Street
 			and Ermine Street are named for Anglo-Saxon peoples, the Wæclingas and the Earningas, and
 			were christened centuries after the last legion left by people who used the roads without
 			knowing who built them. The Fosse Way is the half-exception: an English name built on the

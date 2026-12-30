@@ -34,7 +34,7 @@ const TITLE = "Is This a Roman Road? Roman Roads Map and Finder";
 // tail belongs in <title> and nowhere else.
 const NAME = "Is this a Roman road?";
 const DESCRIPTION =
-	"Tap once and find out whether you are standing on a Roman road, from Britain to Syria. Live map of the empire's network, with histories of its great roads.";
+	"Tap once and find out whether you are standing on a Roman road, from Britain to Syria. Live map of the empire’s network, with histories of its great roads.";
 
 /**
  * Answers to the questions people actually search. Rendered visibly by
@@ -56,7 +56,7 @@ const FAQ = [
 	},
 	{
 		q: "Does this work outside Britain?",
-		a: "Yes. The underlying survey covers the whole empire, so the site will answer anywhere from Scotland to Syria. Britain's named roads and the great roads of the empire, from the Via Appia to the Via Nova Traiana in Jordan, have their own histories; elsewhere you get the survey's own record of the road.",
+		a: "Yes. The underlying survey covers the whole empire, so the site will answer anywhere from Scotland to Syria. Britain’s named roads and the great roads of the empire, from the Via Appia to the Via Nova Traiana in Jordan, have their own histories; elsewhere you get the survey’s own record of the road.",
 	},
 ];
 
@@ -108,7 +108,7 @@ async function ensureIndex(): Promise<RoadIndex> {
 function getGeolocation(): Promise<GeolocationPosition> {
 	return new Promise((resolve, reject) => {
 		if (typeof navigator === "undefined" || !navigator.geolocation) {
-			reject(new UserFacingError("Your browser doesn't support geolocation."));
+			reject(new UserFacingError("Your browser doesn’t support geolocation."));
 			return;
 		}
 		navigator.geolocation.getCurrentPosition(
@@ -118,7 +118,7 @@ function getGeolocation(): Promise<GeolocationPosition> {
 					err.code === err.PERMISSION_DENIED
 						? "Location permission denied. Try searching a place instead."
 						: err.code === err.POSITION_UNAVAILABLE
-							? "Your location couldn't be determined."
+							? "Your location couldn’t be determined."
 							: "Locating timed out. Try again or search a place.";
 				reject(new UserFacingError(msg));
 			},
@@ -268,7 +268,7 @@ async function share() {
 		const blob = await rasterise(shareCardEl, 1200, 630);
 		await shareOrDownload(blob, "is-this-a-roman-road.png");
 	} catch (e) {
-		shareError = e instanceof Error ? e.message : "Couldn't prepare the share image.";
+		shareError = e instanceof Error ? e.message : "Couldn’t prepare the share image.";
 	} finally {
 		sharing = false;
 	}
@@ -424,7 +424,7 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 			{:else if phase === "answered" && !result}
 				<div class="error">
 					<h2 class="word" tabindex="-1">Beyond the roads.</h2>
-					<p class="sub">No Roman road for hundreds of miles. You're well outside the empire's reach.</p>
+					<p class="sub">No Roman road for hundreds of miles. You’re well outside the empire’s reach.</p>
 				</div>
 				<AskAgain onAskAgain={reset} />
 			{:else if phase === "error"}

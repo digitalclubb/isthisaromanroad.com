@@ -54,7 +54,7 @@ const subPrefix = $derived(
 		: tier === "walking"
 			? place
 				? "It stands on the line of"
-				: "And you're walking the line of"
+				: "And you’re walking the line of"
 			: tier === "on"
 				? `${place ? "It stands" : "You stand"} on the line of`
 				: tier === "close"

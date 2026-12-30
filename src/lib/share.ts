@@ -44,7 +44,7 @@ export async function rasterise(node: HTMLElement, width: number, height: number
 			transform: "none",
 		},
 	});
-	if (!blob) throw new Error("Couldn't rasterise the share card.");
+	if (!blob) throw new Error("Couldn’t rasterise the share card.");
 	return blob;
 }
 

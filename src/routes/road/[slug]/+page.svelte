@@ -155,7 +155,7 @@ const crumbs: Crumb[] = $derived([
 						that covers {certainty.percent}% of the mapped length here.
 					{:else if certainty.label === "Hypothetical"}
 						A hypothetical stretch is one scholars propose but cannot yet demonstrate; that
-						covers {certainty.percent}% of the mapped length here. The road's existence is not
+						covers {certainty.percent}% of the mapped length here. The road’s existence is not
 						in doubt, only the line drawn for it.
 					{:else}
 						A conjectured stretch is one whose course is inferred from evidence either side of

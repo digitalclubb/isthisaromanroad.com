@@ -30,13 +30,13 @@ export const COUNTY_NOTES: Record<string, CountyNote> = {
 	},
 	hertfordshire: {
 		roads: ["watling-street", "ermine-street", "akeman-street", "icknield-way"],
-		note: "Hertfordshire has an unusual density of Roman road because three major routes leave London through it. <em>Verulamium</em> at St Albans was one of the largest towns in Roman Britain and the junction where Watling Street met Akeman Street; Boudica's army sacked it in AD 60 or 61, and the town rebuilt on a grander scale afterwards. Ermine Street runs up the east of the county towards Braughing, and the prehistoric Icknield Way crosses the north along the chalk.",
+		note: "Hertfordshire has an unusual density of Roman road because three major routes leave London through it. <em>Verulamium</em> at St Albans was one of the largest towns in Roman Britain and the junction where Watling Street met Akeman Street; Boudica’s army sacked it in AD 60 or 61, and the town rebuilt on a grander scale afterwards. Ermine Street runs up the east of the county towards Braughing, and the prehistoric Icknield Way crosses the north along the chalk.",
 		seeing:
 			"Verulamium Park at St Albans has the town walls, the London Gate, a hypocaust under cover and the only Roman theatre visible in Britain, across the road on private land but open to visitors. The Verulamium Museum holds the mosaics lifted from the town.",
 	},
 	cambridgeshire: {
 		roads: ["ermine-street", "via-devana", "king-street", "icknield-way"],
-		note: "Cambridgeshire's Roman roads are shaped by water. The fens were drained and farmed on a large scale under Rome, crossed by causeways and by the Car Dyke, a major artificial watercourse. Ermine Street ran north through <em>Durovigutum</em> at Godmanchester to <em>Durobrivae</em> at Water Newton, a pottery town whose kilns supplied much of the province. The road east from Cambridge towards Colchester is the best-attested part of what antiquaries later named the Via Devana.",
+		note: "Cambridgeshire’s Roman roads are shaped by water. The fens were drained and farmed on a large scale under Rome, crossed by causeways and by the Car Dyke, a major artificial watercourse. Ermine Street ran north through <em>Durovigutum</em> at Godmanchester to <em>Durobrivae</em> at Water Newton, a pottery town whose kilns supplied much of the province. The road east from Cambridge towards Colchester is the best-attested part of what antiquaries later named the Via Devana.",
 		seeing:
 			"The Roman town at Godmanchester sits under the modern one, but the Car Dyke is traceable north of Cambridge, and the road over the Gog Magog hills survives as a chalk track with long views. The Water Newton treasure, the earliest known hoard of Christian liturgical silver from anywhere in the Roman empire, was found beside the road here and is now in the British Museum.",
 	},
@@ -44,25 +44,25 @@ export const COUNTY_NOTES: Record<string, CountyNote> = {
 		roads: ["akeman-street", "watling-street", "icknield-way"],
 		note: "Buckinghamshire sits where Watling Street and Akeman Street diverge north-west of London, and where both cross the Chilterns. <em>Durocobrivis</em> at Dunstable, just over the Bedfordshire line, marked the point at which Watling Street crossed the Icknield Way, a junction of the new road system with the old. Long green-lane stretches of Akeman Street survive across the county and are walkable in a day.",
 		seeing:
-			"The villa at Bancroft in Milton Keynes has its foundations laid out and interpreted in a public park, with a mosaic under cover. Verulamium's material is over the county line at St Albans, but the small town at Fleet Marston near Aylesbury and the temple site at Thornborough, with its two Roman burial mounds beside the road, are both Buckinghamshire's own.",
+			"The villa at Bancroft in Milton Keynes has its foundations laid out and interpreted in a public park, with a mosaic under cover. Verulamium’s material is over the county line at St Albans, but the small town at Fleet Marston near Aylesbury and the temple site at Thornborough, with its two Roman burial mounds beside the road, are both Buckinghamshire’s own.",
 	},
 	lincolnshire: {
 		roads: ["ermine-street", "fosse-way", "king-street"],
 		note: "<em>Lindum</em> at Lincoln was a legionary fortress and then a <em>colonia</em>, a chartered town for retired soldiers, and it is where the Fosse Way and Ermine Street meet. The Newport Arch, at the north end of Bailgate, still spans the line of Ermine Street. North of the city the A15 runs on the Roman alignment almost all the way to the Humber, and King Street offered a second, lower route through the fen edge to the south.",
 		seeing:
-			"Beyond Lincoln itself, the fort and small town at Ancaster sit where King Street rejoins Ermine Street, and the Car Dyke runs south from the city as a Roman earthwork you can follow on foot. The Collection in Lincoln holds the county's Roman material, including the tombstones recovered from the colonia walls.",
+			"Beyond Lincoln itself, the fort and small town at Ancaster sit where King Street rejoins Ermine Street, and the Car Dyke runs south from the city as a Roman earthwork you can follow on foot. The Collection in Lincoln holds the county’s Roman material, including the tombstones recovered from the colonia walls.",
 	},
 	gloucestershire: {
 		roads: ["fosse-way", "akeman-street", "ryknild-street"],
 		note: "<em>Corinium Dobunnorum</em> at Cirencester was the second largest town in Roman Britain and a hub where the Fosse Way, Akeman Street and Ermin Way converged. The Cotswolds around it hold one of the densest concentrations of Roman villas in the country, Chedworth among them, built on the wealth of the wool and grain trade the roads carried. The A429 still runs fast and straight along the Fosse Way across the plateau.",
 		seeing:
-			"Cirencester's Corinium Museum has one of the best mosaic collections in Britain, and the town's amphitheatre survives as a grassy hollow on its western edge. Chedworth Roman Villa, in a wooded Cotswold valley nearby, is a National Trust site with mosaics, bath suites and a spring shrine.",
+			"Cirencester’s Corinium Museum has one of the best mosaic collections in Britain, and the town’s amphitheatre survives as a grassy hollow on its western edge. Chedworth Roman Villa, in a wooded Cotswold valley nearby, is a National Trust site with mosaics, bath suites and a spring shrine.",
 	},
 	cumbria: {
 		roads: ["high-street", "maiden-way", "stanegate", "military-way", "stainmore-pass"],
-		note: "Cumbria's Roman roads are frontier roads, and several are the most exposed in Britain. High Street crosses the Lakeland fells above seven hundred metres, higher than any other Roman road in England, though not every archaeologist accepts the whole line as Roman. The Maiden Way climbs the Pennines to Hadrian's Wall and served the lead and silver mines of Alston Moor. The Stanegate runs east to west below the wall, and the Stainmore road connects the county eastward to Dere Street and York.",
+		note: "Cumbria’s Roman roads are frontier roads, and several are the most exposed in Britain. High Street crosses the Lakeland fells above seven hundred metres, higher than any other Roman road in England, though not every archaeologist accepts the whole line as Roman. The Maiden Way climbs the Pennines to Hadrian’s Wall and served the lead and silver mines of Alston Moor. The Stanegate runs east to west below the wall, and the Stainmore road connects the county eastward to Dere Street and York.",
 		seeing:
-			"Hardknott Fort, on its shelf above Eskdale, is the most dramatically sited Roman fort in Britain and reached by one of its steepest roads. Ravenglass has the bath house walls standing four metres high, and the High Street ridge is a full day's walk on the road itself.",
+			"Hardknott Fort, on its shelf above Eskdale, is the most dramatically sited Roman fort in Britain and reached by one of its steepest roads. Ravenglass has the bath house walls standing four metres high, and the High Street ridge is a full day’s walk on the road itself.",
 	},
 	bedfordshire: {
 		roads: ["watling-street", "icknield-way"],
@@ -74,7 +74,7 @@ export const COUNTY_NOTES: Record<string, CountyNote> = {
 		roads: ["watling-street", "ermine-street", "stane-street", "devils-highway"],
 		note: "<em>Londinium</em> was founded around AD 47 as a trading settlement at the lowest bridgeable point of the Thames, and the road network was built to converge on that bridge. Boudica burned the city in AD 60 or 61, leaving the layer of scorched red clay archaeologists still find across the City. Watling Street, Ermine Street, Stane Street and the road west to Silchester all radiate from the crossing, and the modern street plan still preserves their lines: Edgware Road, Bishopsgate and Kennington Park Road are all Roman alignments.",
 		seeing:
-			"The Temple of Mithras is the one to see: displayed beneath a modern office building close to its original site, reconstructed with the light and sound of the cult, and free. The city's Roman collection is between homes: the Museum of London closed in 2022 and its successor, the London Museum, opens at Smithfield in late 2026. Sections of the city wall stand at Tower Hill and near the Barbican, and the amphitheatre's outline is marked in the floor of the Guildhall Art Gallery.",
+			"The Temple of Mithras is the one to see: displayed beneath a modern office building close to its original site, reconstructed with the light and sound of the cult, and free. The city’s Roman collection is between homes: the Museum of London closed in 2022 and its successor, the London Museum, opens at Smithfield in late 2026. Sections of the city wall stand at Tower Hill and near the Barbican, and the amphitheatre’s outline is marked in the floor of the Guildhall Art Gallery.",
 	},
 	oxfordshire: {
 		roads: ["akeman-street", "icknield-way"],
@@ -126,7 +126,7 @@ export const COUNTY_NOTES: Record<string, CountyNote> = {
 	},
 	norfolk: {
 		roads: ["peddars-way", "pye-road", "icknield-way"],
-		note: "Norfolk was Iceni territory, and its Roman roads are the roads of an occupation. Peddars Way was laid out after Boudica's revolt was crushed in AD 61, driving straight through the tribal heartland to the north coast. <em>Venta Icenorum</em> at Caistor St Edmund replaced the tribal centre; because it was never built over, the full circuit of its walls and its street grid survive as earthworks in open fields.",
+		note: "Norfolk was Iceni territory, and its Roman roads are the roads of an occupation. Peddars Way was laid out after Boudica’s revolt was crushed in AD 61, driving straight through the tribal heartland to the north coast. <em>Venta Icenorum</em> at Caistor St Edmund replaced the tribal centre; because it was never built over, the full circuit of its walls and its street grid survive as earthworks in open fields.",
 		seeing:
 			"Burgh Castle on the coast has the walls of a Saxon Shore fort standing to full height on three sides, and Caister-on-Sea keeps the foundations of a second Roman port. Inland, the Peddars Way between Castle Acre and Fring is the emptiest and most Roman-feeling stretch of the whole trail.",
 	},
@@ -140,11 +140,11 @@ export const COUNTY_NOTES: Record<string, CountyNote> = {
 		roads: ["sarn-helen"],
 		note: "<em>Segontium</em>, the fort at Caernarfon, held the north-western corner of the empire for three centuries, and Sarn Helen ran south from it through the mountains. Some of the clearest surviving stretches of Roman mountain road anywhere in Wales are here, on the moors above Ffestiniog near the fort at Tomen y Mur, where the <em>agger</em> is plain as a raised band in the turf across empty ground.",
 		seeing:
-			"Tomen y Mur is the outstanding site: a fort with an amphitheatre, parade ground and bath house in wholly empty moorland, with a Norman motte dropped into the middle of it. Caer Llugwy in the Lledr valley and the marching camps on the Migneint are for the determined; Caernarfon's fort is the easy one, laid out beside the road in the care of Cadw.",
+			"Tomen y Mur is the outstanding site: a fort with an amphitheatre, parade ground and bath house in wholly empty moorland, with a Norman motte dropped into the middle of it. Caer Llugwy in the Lledr valley and the marching camps on the Migneint are for the determined; Caernarfon’s fort is the easy one, laid out beside the road in the care of Cadw.",
 	},
 	northumberland: {
 		roads: ["dere-street", "devils-causeway", "stanegate", "military-way"],
-		note: "Northumberland was the far edge of the empire for three centuries, and its roads exist to hold that edge. Dere Street runs north through it and over the Cheviots into Scotland; the Devil's Causeway branches off to the coastal plain; the Stanegate and the Military Way run east to west behind and along Hadrian's Wall. The wall itself, begun around AD 122, is a UNESCO World Heritage Site, and the fort and civilian settlement at Vindolanda produced the writing tablets that are the best evidence anywhere of ordinary Roman life.",
+		note: "Northumberland was the far edge of the empire for three centuries, and its roads exist to hold that edge. Dere Street runs north through it and over the Cheviots into Scotland; the Devil’s Causeway branches off to the coastal plain; the Stanegate and the Military Way run east to west behind and along Hadrian’s Wall. The wall itself, begun around AD 122, is a UNESCO World Heritage Site, and the fort and civilian settlement at Vindolanda produced the writing tablets that are the best evidence anywhere of ordinary Roman life.",
 		seeing:
 			"Housesteads and Vindolanda are the two essential forts, and the wall between Steel Rigg and Housesteads is the finest surviving stretch, with the Military Way, the Vallum and the wall all visible at once. At Corbridge Roman Town the excavated street you walk down the middle of the site is the Stanegate, with Dere Street passing just to the west.",
 	},
@@ -156,19 +156,19 @@ export const COUNTY_NOTES: Record<string, CountyNote> = {
 	},
 	leicestershire: {
 		roads: ["fosse-way", "watling-street"],
-		note: "<em>Venonis</em> at High Cross, on the county's southern edge, is where the Fosse Way crosses Watling Street. The crossing is traditionally called the centre of Roman Britain and is marked by a battered eighteenth-century monument. <em>Ratae Corieltauvorum</em> at Leicester was the tribal capital and keeps the Jewry Wall, one of the tallest pieces of Roman masonry standing in the country.",
+		note: "<em>Venonis</em> at High Cross, on the county’s southern edge, is where the Fosse Way crosses Watling Street. The crossing is traditionally called the centre of Roman Britain and is marked by a battered eighteenth-century monument. <em>Ratae Corieltauvorum</em> at Leicester was the tribal capital and keeps the Jewry Wall, one of the tallest pieces of Roman masonry standing in the country.",
 		seeing:
 			"The Jewry Wall Museum reopened in 2025 around the excavated baths, with the wall itself standing nine metres high beside them. At High Cross, on the Warwickshire border, a battered eighteenth-century monument marks the crossing of the Fosse Way and Watling Street in an otherwise unremarkable field.",
 	},
 	devon: {
 		roads: ["fosse-way"],
-		note: "<em>Isca Dumnoniorum</em> at Exeter was a legionary fortress from about AD 55 and the western terminus of the Fosse Way. Devon marks a limit in more than one sense: west of Exeter the Roman road network thins to almost nothing, and the far south-west stayed a place Rome traded with rather than settled. Exeter's Roman city wall still runs for much of its circuit.",
+		note: "<em>Isca Dumnoniorum</em> at Exeter was a legionary fortress from about AD 55 and the western terminus of the Fosse Way. Devon marks a limit in more than one sense: west of Exeter the Roman road network thins to almost nothing, and the far south-west stayed a place Rome traded with rather than settled. Exeter’s Roman city wall still runs for much of its circuit.",
 		seeing:
-			"Exeter's Roman city wall survives for most of its circuit and is walkable, and the Royal Albert Memorial Museum holds the material from the legionary fortress beneath the modern city. The Fosse Way begins here, and it is a long way to Lincoln.",
+			"Exeter’s Roman city wall survives for most of its circuit and is walkable, and the Royal Albert Memorial Museum holds the material from the legionary fortress beneath the modern city. The Fosse Way begins here, and it is a long way to Lincoln.",
 	},
 	hampshire: {
 		roads: ["devils-highway"],
-		note: "<em>Calleva Atrebatum</em> at Silchester sits in the north of the county and is one of the most remarkable Roman sites in Britain: a walled town abandoned after the Roman period rather than built over, so the full circuit of its walls and its amphitheatre stand in open farmland with a footpath round them. The Devil's Highway ran west to it from London, and roads radiated from Calleva in every direction.",
+		note: "<em>Calleva Atrebatum</em> at Silchester sits in the north of the county and is one of the most remarkable Roman sites in Britain: a walled town abandoned after the Roman period rather than built over, so the full circuit of its walls and its amphitheatre stand in open farmland with a footpath round them. The Devil’s Highway ran west to it from London, and roads radiated from Calleva in every direction.",
 		seeing:
 			"Park at the church inside the walls, walk the full circuit through farmland and find the amphitheatre outside the east gate. Reading Museum holds the finds, including the Silchester eagle. Elsewhere in the county, Portchester Castle near Portsmouth has the most complete Roman fort walls in northern Europe, standing to their full height with a Norman keep inside.",
 	},
@@ -176,6 +176,6 @@ export const COUNTY_NOTES: Record<string, CountyNote> = {
 		roads: ["via-devana"],
 		note: "<em>Deva Victrix</em> at Chester was one of three permanent legionary fortresses in Britain, home to the Twentieth Legion, and the roads of Cheshire converge on it. Its amphitheatre is the largest known in the country, and the modern city walls still follow the Roman circuit along two sides. The supposed Via Devana takes its name from Deva, though whether it ever ran here as one road is another matter.",
 		seeing:
-			"The amphitheatre, the largest known in Britain, is half-excavated beside the city walls and free to walk into. The Grosvenor Museum holds the tombstones recovered from the city wall, where the Romans' own memorials had been reused as building stone, and the Roman Gardens display columns and hypocaust pillars from the fortress baths.",
+			"The amphitheatre, the largest known in Britain, is half-excavated beside the city walls and free to walk into. The Grosvenor Museum holds the tombstones recovered from the city wall, where the Romans’ own memorials had been reused as building stone, and the Roman Gardens display columns and hypocaust pillars from the fortress baths.",
 	},
 };

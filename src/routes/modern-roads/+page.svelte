@@ -44,15 +44,15 @@ const FAQ = [
 	},
 	{
 		q: "Which is the most faithful Roman road still in use?",
-		a: "The B2068 in Kent is the usual answer: it follows Stone Street south from Canterbury almost exactly for about twenty kilometres and still carries the Roman road's name.",
+		a: "The B2068 in Kent is the usual answer: it follows Stone Street south from Canterbury almost exactly for about twenty kilometres and still carries the Roman road’s name.",
 	},
 	{
 		q: "Why do Roman roads feel different to drive?",
 		a: "Because they take hills head on. Roman surveyors worked between fixed sighting points and held the alignment across whatever lay between, where a medieval road contours around it. The A68 across Northumberland is the clearest example: its sudden crests and dips are Roman surveying, not modern engineering.",
 	},
 	{
-		q: "Is the Military Road on Hadrian's Wall a Roman road?",
-		a: "No, and it is the most common confusion in the north. The B6318 Military Road was built in the 1750s after the Jacobite rising, largely on top of Hadrian's Wall itself. The Roman service road, the Military Way, is a separate line running behind the wall.",
+		q: "Is the Military Road on Hadrian’s Wall a Roman road?",
+		a: "No, and it is the most common confusion in the north. The B6318 Military Road was built in the 1750s after the Jacobite rising, largely on top of Hadrian’s Wall itself. The Roman service road, the Military Way, is a separate line running behind the wall.",
 	},
 ];
 </script>

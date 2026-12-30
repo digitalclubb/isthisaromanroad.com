@@ -103,7 +103,7 @@ const certaintySummary = $derived(
 			<h2 class="section">Named roads in {region.name}</h2>
 			<p class="prose">
 				Roads the survey identifies by name here, with the length mapped within
-				{region.name}'s modern borders. Most ran further.
+				{region.name}’s modern borders. Most ran further.
 			</p>
 			<ul class="named" role="list">
 				{#each region.namedRoads as road (road.name)}

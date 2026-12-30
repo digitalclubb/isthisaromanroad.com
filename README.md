@@ -21,6 +21,8 @@ Alongside the app there is a set of static, crawlable pages: `/roads` lists ever
 
 A search shows the place it matched, with any others of the same name under "A different place?", since there are a good many Newports.
 
+On the map, one finger scrolls the page and two move the map (Ctrl or ⌘ and scroll on a computer).
+
 The share card is made for posting in public, so it carries only a position rounded to about a kilometre, a whole-number distance and, for a search, the town.
 
 Without signal, a page already stored on the phone opens from there, and any other says it couldn't be reached (`src/routes/+error.svelte`).

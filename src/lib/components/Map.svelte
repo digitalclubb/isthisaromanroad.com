@@ -67,6 +67,10 @@ onMount(() => {
 		});
 		map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
+		// Tile errors are survivable; without its worker the map stays blank.
+		map.on("error", (e) => {
+			if (!loaded && /worker failed/i.test(e.error?.message ?? "")) failed = true;
+		});
 		map.on("load", () => {
 			if (disposed || !map) return;
 			const p = PALETTE[variant];
@@ -421,7 +425,7 @@ function bboxOfSegments(
 		box-shadow: none;
 	}
 	/* MapLibre's icons are near-black images, so walnut needs them inverted. */
-	@media (prefers-color-scheme: dark) {
+	@media (prefers-color-scheme: dark) and (forced-colors: none) {
 		.map :global(.maplibregl-ctrl-icon),
 		.map :global(.maplibregl-ctrl-attrib-button) {
 			filter: invert(1) sepia(0.3);

@@ -21,11 +21,11 @@ const dir = $derived(bearingToWords(result.bearingFromUser));
 <!-- The headline takes focus when the answer lands (see +page.svelte), which
      announces it. A live region inserted with its text already in it does not. -->
 <div class="answer">
-	{#if place}<p class="place">{place}</p>{/if}
+	{#if place}<p class="place" id="answer-place">{place}</p>{/if}
 	{#if tier === "out"}
-		<h2 class="word" tabindex="-1">Out of reach.</h2>
+		<h2 class="word" tabindex="-1" aria-describedby="answer-place answer-detail">Out of reach.</h2>
 		<RuleGold animated />
-		<p class="sub">
+		<p class="sub" id="answer-detail">
 			The Romans didn’t build this far.
 			The nearest known line is
 			{#if name}
@@ -36,40 +36,40 @@ const dir = $derived(bearingToWords(result.bearingFromUser));
 			{dist} {dir}.
 		</p>
 	{:else if tier === "unsure"}
-		<h2 class="word" tabindex="-1">Perhaps.</h2>
+		<h2 class="word" tabindex="-1" aria-describedby="answer-place answer-detail">Perhaps.</h2>
 		<RuleGold animated />
-		<p class="sub">
+		<p class="sub" id="answer-detail">
 			Your location is only known to within {formatDistance(accuracy)}.
 			The nearest line is
 			{#if name}<em class="roman">{name}</em>.{:else}an unnamed Roman road.{/if}
 		</p>
 	{:else if tier === "walking"}
-		<h2 class="word" tabindex="-1">Yes.</h2>
+		<h2 class="word" tabindex="-1" aria-describedby="answer-place answer-detail">Yes.</h2>
 		<RuleGold animated />
-		<p class="sub">
+		<p class="sub" id="answer-detail">
 			{#if place}It stands{:else}And you’re <em class="emph">walking</em>{/if}
 			{place ? "on the line of" : "the line of"}
 			{#if name}<em class="roman">{name}</em>.{:else}an unnamed Roman road.{/if}
 		</p>
 	{:else if tier === "on"}
-		<h2 class="word" tabindex="-1">Yes.</h2>
+		<h2 class="word" tabindex="-1" aria-describedby="answer-place answer-detail">Yes.</h2>
 		<RuleGold animated />
-		<p class="sub">
+		<p class="sub" id="answer-detail">
 			{place ? "It stands" : "You stand"} on the line of
 			{#if name}<em class="roman">{name}</em>.{:else}an unnamed Roman road.{/if}
 		</p>
 	{:else if tier === "close"}
-		<h2 class="word" tabindex="-1">Nearly.</h2>
+		<h2 class="word" tabindex="-1" aria-describedby="answer-place answer-detail">Nearly.</h2>
 		<RuleGold animated />
-		<p class="sub">
+		<p class="sub" id="answer-detail">
 			Close to
 			{#if name}<em class="roman">{name}</em>,{:else}an unnamed Roman road,{/if}
 			{dist} {dir}.
 		</p>
 	{:else}
-		<h2 class="word" tabindex="-1">Probably not.</h2>
+		<h2 class="word" tabindex="-1" aria-describedby="answer-place answer-detail">Probably not.</h2>
 		<RuleGold animated />
-		<p class="sub">
+		<p class="sub" id="answer-detail">
 			The nearest is
 			{#if name}<em class="roman">{name}</em>,{:else}an unnamed Roman road,{/if}
 			{dist} {dir}.

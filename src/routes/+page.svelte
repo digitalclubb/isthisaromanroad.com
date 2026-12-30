@@ -81,7 +81,18 @@ let storyFor = $state<typeof findStoryFor | null>(null);
 let requestId = 0;
 
 async function ensureIndex(): Promise<RoadIndex> {
-	if (idx) return idx;
+	if (idx) {
+		// The story failed to download last time: try again behind the answer.
+		if (!storyFor) {
+			import("#lib/stories.js").then(
+				(m) => {
+					storyFor = m.findStoryFor;
+				},
+				() => {},
+			);
+		}
+		return idx;
+	}
 	if (!pendingIndex) {
 		// Every answer draws a map, so start on its 300 KB while the phone is
 		// still finding itself. Map.svelte handles a failure.
@@ -447,14 +458,14 @@ const matchedRoadKey = $derived(result ? roadKey(result.road) || null : null);
 				{/if}
 			{:else if phase === "answered" && !result}
 				<div class="error">
-					<h2 class="word" tabindex="-1">Beyond the roads.</h2>
-					<p class="sub">No Roman road for hundreds of miles. You’re well outside the empire’s reach.</p>
+					<h2 class="word" tabindex="-1" aria-describedby="answer-detail">Beyond the roads.</h2>
+					<p class="sub" id="answer-detail">No Roman road for hundreds of miles. You’re well outside the empire’s reach.</p>
 				</div>
 				<AskAgain onAskAgain={reset} />
 			{:else if phase === "error"}
 				<div class="error">
-					<h2 class="word" tabindex="-1">Hmm.</h2>
-					<p class="sub">{error}</p>
+					<h2 class="word" tabindex="-1" aria-describedby="answer-detail">Hmm.</h2>
+					<p class="sub" id="answer-detail">{error}</p>
 				</div>
 				<AskAgain onAskAgain={reset} />
 			{/if}
